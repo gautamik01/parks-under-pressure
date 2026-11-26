@@ -1,0 +1,36 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - index.qmd
+    - site/*.qmd
+
+website:
+  title: "Parks Under Pressure"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - text: Parks
+        menu:
+          - href: site/grand-canyon.qmd
+            text: Grand Canyon
+          - href: site/zion.qmd
+            text: Zion
+          - href: site/yosemite.qmd
+            text: Yosemite
+          - href: site/smokies.qmd
+            text: Great Smoky Mountains
+          - href: site/acadia.qmd
+            text: Acadia
+      - href: site/explore.qmd
+        text: Explore
+      - href: site/data.qmd
+        text: Data
+      - href: site/methods.qmd
+        text: Methods
+
+format:
+  html:
+    theme: cosmo
+    toc: true
