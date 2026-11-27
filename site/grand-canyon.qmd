@@ -2,4 +2,13 @@
 title: "Grand Canyon: Extreme Heat"
 ---
 
-Coming soon.
+**Hazard:** summer days (Jun-Aug) hotter than the local 1981-2005 95th percentile, which ranges from 82.0°F on the rim to 114.7°F in the western canyon. Normal: 4.6 days a year.
+
+| 2006-10 | 2011-15 | 2016-20 | 2021-25 |
+|---|---|---|---|
+| 1.08× | 0.88× | 1.92× | 2.27× |
+
+- Extreme heat days rose by **1.4 per decade since 1981**, significant across **94.8%** of the park.
+- The only park where the rise is still statistically detectable within 2006-2025: 3.1 days per decade across 17.0% of the park.
+- **77.5%** of the park is severe and worsening: at least twice normal now, with a significant rise.
+- The highest-pressure type sits near 2,000 m: 2.7× normal and 1.9 more days per decade, covering 22% of the park.

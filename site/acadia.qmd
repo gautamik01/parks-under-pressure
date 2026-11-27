@@ -2,4 +2,14 @@
 title: "Acadia: Coastal Flooding"
 ---
 
-Coming soon.
+**Hazard:** days when water at Bar Harbor rose above NOAA's minor flood threshold. Normal: 3.1 days a year.
+
+| 2006-10 | 2011-15 | 2016-20 | 2021-25 |
+|---|---|---|---|
+| 2.39× | 2.90× | 4.06× | 3.81× |
+
+- Minor flood days rose by **2.2 per decade since 1981** (p < 0.0001, 40 usable years).
+- 2021-25 averaged 11.8 flood days a year, 3.8× normal, with a peak of 25 days in 2024.
+- Within 2006-2025 alone, the rise is 2.5 days per decade but not yet significant (p = 0.109).
+- Minor floods reach **105.6 ha** of normally dry land, 0.73% of the park. Moderate floods reach 145.0 ha (1.01%) and major floods 206.4 ha (1.43%).
+- Small in area, growing in frequency: Acadia's hazard concentrates in a thin shoreline strip.

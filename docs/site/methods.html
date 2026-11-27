@@ -155,8 +155,11 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#study-design" id="toc-study-design" class="nav-link active" data-scroll-target="#study-design">Study design</a></li>
   <li><a href="#signature-hazards" id="toc-signature-hazards" class="nav-link" data-scroll-target="#signature-hazards">Signature hazards</a></li>
-  <li><a href="#threshold" id="toc-threshold" class="nav-link" data-scroll-target="#threshold">Threshold</a></li>
-  <li><a href="#extreme-days-and-normal" id="toc-extreme-days-and-normal" class="nav-link" data-scroll-target="#extreme-days-and-normal">Extreme days and normal</a></li>
+  <li><a href="#extreme-day-threshold" id="toc-extreme-day-threshold" class="nav-link" data-scroll-target="#extreme-day-threshold">Extreme-day threshold</a></li>
+  <li><a href="#analysis" id="toc-analysis" class="nav-link" data-scroll-target="#analysis">Analysis</a></li>
+  <li><a href="#acadia" id="toc-acadia" class="nav-link" data-scroll-target="#acadia">Acadia</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
+  <li><a href="#ai-use" id="toc-ai-use" class="nav-link" data-scroll-target="#ai-use">AI use</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
@@ -202,12 +205,12 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td>Normal period</td>
 <td>1981-2005</td>
-<td>Defines normal conditions for each pixel</td>
+<td>Defines normal conditions for each location</td>
 </tr>
 <tr class="even">
 <td>Study period</td>
 <td>2006-2025</td>
-<td>Measures how often that normal is exceeded</td>
+<td>Four 5-year windows: 2006-10, 2011-15, 2016-20, 2021-25</td>
 </tr>
 </tbody>
 </table>
@@ -270,21 +273,17 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>A wet day has more than 1 mm of precipitation. Zion’s hazard is measured as the rainfall that triggers flash floods, since 4 km pixels cannot resolve slot canyons.</p>
+<p>A wet day has more than 1 mm of precipitation. Zion is measured through the rainfall that triggers flash floods, since 4 km pixels cannot resolve slot canyons. The study measures how <strong>often</strong> extremes occur, not how intense or long they are.</p>
 </section>
-<section id="threshold" class="level2">
-<h2 class="anchored" data-anchor-id="threshold">Threshold</h2>
+<section id="extreme-day-threshold" class="level2">
+<h2 class="anchored" data-anchor-id="extreme-day-threshold">Extreme-day threshold</h2>
 <p>Each pixel’s 95th percentile is calculated from its own normal-period days, following the percentile approach of the ETCCDI climate-extremes indices (Zhang et al., 2011).</p>
-<p><strong>Why per pixel:</strong> within the Grand Canyon alone, the summer threshold ranges from <strong>82.0°F</strong> on the rim to <strong>114.7°F</strong> in the western canyon. A single fixed cutoff would never flag the rim and would flag the canyon floor on ordinary days.</p>
-</section>
-<section id="extreme-days-and-normal" class="level2">
-<h2 class="anchored" data-anchor-id="extreme-days-and-normal">Extreme days and normal</h2>
-<p>For each year, extreme days are counted per pixel. The normal is the average count over 1981-2005.</p>
+<p>Within the Grand Canyon alone, the summer threshold ranges from <strong>82.0°F</strong> on the rim to <strong>114.7°F</strong> in the western canyon. A single fixed cutoff would never flag the rim and would flag the canyon floor on ordinary days.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
 <th>Park</th>
-<th>Normal (extreme days/yr)</th>
+<th>Normal (extreme days/yr, 1981-2005)</th>
 </tr>
 </thead>
 <tbody>
@@ -310,12 +309,105 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
-<p>Grand Canyon and Yosemite match 5% of their season days (92 and 184), confirming the thresholds behave as designed. Rain normals depend on how many wet days each pixel gets.</p>
+<p>Grand Canyon and Yosemite match 5% of their season days (92 and 184), confirming the thresholds behave as designed.</p>
+</section>
+<section id="analysis" class="level2">
+<h2 class="anchored" data-anchor-id="analysis">Analysis</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Method</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Times normal</td>
+<td>Average extreme days per 5-year window ÷ the pixel’s normal</td>
+<td>Four maps per park</td>
+</tr>
+<tr class="even">
+<td>Trend</td>
+<td>Mann-Kendall test and Sen’s slope per pixel over 1981-2025 (45 years); Benjamini-Hochberg false discovery rate correction across each park’s pixels; significant = adjusted p &lt; 0.05</td>
+<td>Trend map</td>
+</tr>
+<tr class="odd">
+<td>Hotspots</td>
+<td>Severe = at least 2× normal in 2021-25; worsening = significant positive trend</td>
+<td>Four classes</td>
+</tr>
+<tr class="even">
+<td>Pressure types</td>
+<td>KMeans (k = 3) on times normal (2021-25), trend and elevation, standardized within each park</td>
+<td>Three types per park</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why 45 years:</strong> a test within 2006-2025 alone cannot detect a shift away from the normal period, and 20 variable years carry little statistical power. The 2006-2025 test is kept only to check whether the rise is still continuing.</p>
+<p><strong>KMeans:</strong> k = 3 was chosen for readability and consistency. Silhouette scores at k = 3 (Grand Canyon 0.33, Zion 0.40, Yosemite 0.34, Great Smoky Mountains 0.41) show weak but real structure, so the types summarize gradients rather than sharply distinct zones.</p>
+</section>
+<section id="acadia" class="level2">
+<h2 class="anchored" data-anchor-id="acadia">Acadia</h2>
+<p>Acadia is measured at one tide gauge, so it has no pixel grid and is not part of the hotspot or KMeans analysis.</p>
+<ul>
+<li><strong>Frequency:</strong> NOAA high tide flooding counts at Bar Harbor (days above the minor threshold, calendar years). Years missing more than 10% of data (1995, 1998-2001) are excluded. The trend uses Kendall’s tau and the Theil-Sen slope on the 40 usable years, which handle the gap correctly.</li>
+<li><strong>Where:</strong> a bathtub method. NOAA flood levels were converted to NAVD88 with NOAA VDatum, then compared with USGS 3DEP 10 m elevation. Land above everyday high tide (MHHW) and below a flood level is counted as reached by that flood.</li>
+</ul>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Level</th>
+<th>Elevation (m, NAVD88)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mean higher high water</td>
+<td>1.654</td>
+</tr>
+<tr class="even">
+<td>Minor flood</td>
+<td>2.293</td>
+</tr>
+<tr class="odd">
+<td>Moderate flood</td>
+<td>2.558</td>
+</tr>
+<tr class="even">
+<td>Major flood</td>
+<td>2.963</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="limitations" class="level2">
+<h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
+<ul>
+<li>gridMET is a modeled 4 km dataset; canyon floors and small parks are blurred.</li>
+<li>The study measures frequency, not intensity or duration, and hazard conditions, not actual events or damage.</li>
+<li>Zion’s extremes are rare (about one day a year), which limits what any trend test can detect.</li>
+<li>The bathtub method ignores barriers and water flow, so flood reach is an upper estimate, and one gauge represents the whole Acadia coast.</li>
+<li>The study detects change over time; it does not attribute that change to a cause.</li>
+</ul>
+</section>
+<section id="ai-use" class="level2">
+<h2 class="anchored" data-anchor-id="ai-use">AI use</h2>
+<p>An AI assistant (Claude) helped draft and debug code and discuss methods. All results were checked and interpreted by the author.</p>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>
 <ul>
 <li>Abatzoglou, J. T. (2013). Development of gridded surface meteorological data for ecological applications and modelling. <em>International Journal of Climatology</em>, 33(1), 121-131.</li>
+<li>Benjamini, Y., &amp; Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. <em>Journal of the Royal Statistical Society: Series B</em>, 57(1), 289-300.</li>
+<li>Kendall, M. G. (1975). <em>Rank Correlation Methods</em> (4th ed.). Griffin.</li>
+<li>Mann, H. B. (1945). Nonparametric tests against trend. <em>Econometrica</em>, 13(3), 245-259.</li>
+<li>Sen, P. K. (1968). Estimates of the regression coefficient based on Kendall’s tau. <em>Journal of the American Statistical Association</em>, 63(324), 1379-1389.</li>
 <li>Zhang, X., et al.&nbsp;(2011). Indices for monitoring changes in extremes based on daily temperature and precipitation data. <em>WIREs Climate Change</em>, 2(6), 851-870.</li>
 </ul>
 

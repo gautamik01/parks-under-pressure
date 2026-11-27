@@ -4,49 +4,49 @@
     "href": "site/zion.html",
     "title": "Zion: Extreme Monsoon Rain",
     "section": "",
-    "text": "Coming soon."
+    "text": "Hazard: July-September wet days heavier than the local 1981-2005 95th percentile, the rainfall that triggers flash floods. Normal: 1.1 days a year.\n\n\n\n2006-10\n2011-15\n2016-20\n2021-25\n\n\n\n\n0.64×\n3.00×\n1.68×\n1.45×\n\n\n\n\nNo pixel shows a significant trend since 1981.\nRecent windows sit above normal, peaking at 3.0× in 2011-15, but with about one extreme day a year as normal, most years record zero or one and change is hard to separate from chance.\n90.4% of the park shows no clear change; 9.6% is at least twice normal without a significant trend.\nAt 4 km, the 52 climate pixels cannot resolve the slot canyons where flash floods happen. Zion’s result is a limit of the data as much as a finding."
   },
   {
     "objectID": "site/smokies.html",
     "href": "site/smokies.html",
     "title": "Great Smoky Mountains: Extreme Rain",
     "section": "",
-    "text": "Coming soon."
+    "text": "Hazard: wet days, all year, heavier than the local 1981-2005 95th percentile. Normal: 7.9 days a year.\n\n\n\n2006-10\n2011-15\n2016-20\n2021-25\n\n\n\n\n1.00×\n1.29×\n1.41×\n1.16×\n\n\n\n\nExtreme rain days rose by 1.1 per decade since 1981, significant across 57.2% of the park.\nNo part of the park is yet twice normal; 57.2% is worsening and 42.8% shows no clear change.\nThe fastest rise is along the low edges (around 531 m): 1.4× normal and 1.6 more days per decade. The high interior (around 1,263 m) is near normal at 0.9×."
   },
   {
     "objectID": "site/grand-canyon.html",
     "href": "site/grand-canyon.html",
     "title": "Grand Canyon: Extreme Heat",
     "section": "",
-    "text": "Coming soon."
+    "text": "Hazard: summer days (Jun-Aug) hotter than the local 1981-2005 95th percentile, which ranges from 82.0°F on the rim to 114.7°F in the western canyon. Normal: 4.6 days a year.\n\n\n\n2006-10\n2011-15\n2016-20\n2021-25\n\n\n\n\n1.08×\n0.88×\n1.92×\n2.27×\n\n\n\n\nExtreme heat days rose by 1.4 per decade since 1981, significant across 94.8% of the park.\nThe only park where the rise is still statistically detectable within 2006-2025: 3.1 days per decade across 17.0% of the park.\n77.5% of the park is severe and worsening: at least twice normal now, with a significant rise.\nThe highest-pressure type sits near 2,000 m: 2.7× normal and 1.9 more days per decade, covering 22% of the park."
   },
   {
     "objectID": "site/data.html",
     "href": "site/data.html",
     "title": "Data",
     "section": "",
-    "text": "Data\nProvider\nAccess\nResolution\nYears used\n\n\n\n\nPark boundaries\nNational Park Service, Land Resources Division\nArcGIS REST API\nLegislated boundary polygons\nCurrent\n\n\nDaily climate: max temperature (tmmx), precipitation (pr), Energy Release Component (erc)\ngridMET (Abatzoglou, 2013)\nGoogle Earth Engine, IDAHO_EPSCOR/GRIDMET\n1/24° (~4 km), daily\n1981-2025\n\n\nElevation\nUSGS 3D Elevation Program\nGoogle Earth Engine, USGS/3DEP/10m\n10 m, averaged to the gridMET grid\nStatic\n\n\nHigh tide flood days, Bar Harbor (station 8413320)\nNOAA CO-OPS\nDerived Product API, annual high tide flooding counts\nDaily counts, summed by calendar year\n1981-2025\n\n\n\nAll daily climate processing ran on Google Earth Engine. Only per-pixel summaries were downloaded."
+    "text": "Data\nProvider\nAccess\n\n\n\n\nPark boundaries\nNational Park Service, Land Resources Division\nArcGIS REST API\n\n\nDaily max temperature, precipitation, Energy Release Component, 1981-2025\ngridMET (Abatzoglou, 2013), ~4 km\nGoogle Earth Engine, IDAHO_EPSCOR/GRIDMET\n\n\nElevation, 10 m\nUSGS 3D Elevation Program\nGoogle Earth Engine, USGS/3DEP/10m\n\n\nHigh tide flood days, Bar Harbor (8413320), 1981-2025\nNOAA CO-OPS\nDerived Product API\n\n\nFlood thresholds and tidal datums, Bar Harbor\nNOAA CO-OPS\nMetadata API\n\n\nTidal to land elevation conversion\nNOAA VDatum\nVDatum API\n\n\n\nAll daily climate processing ran on Google Earth Engine; only per-pixel summaries were downloaded."
   },
   {
     "objectID": "site/data.html#sources",
     "href": "site/data.html#sources",
     "title": "Data",
     "section": "",
-    "text": "Data\nProvider\nAccess\nResolution\nYears used\n\n\n\n\nPark boundaries\nNational Park Service, Land Resources Division\nArcGIS REST API\nLegislated boundary polygons\nCurrent\n\n\nDaily climate: max temperature (tmmx), precipitation (pr), Energy Release Component (erc)\ngridMET (Abatzoglou, 2013)\nGoogle Earth Engine, IDAHO_EPSCOR/GRIDMET\n1/24° (~4 km), daily\n1981-2025\n\n\nElevation\nUSGS 3D Elevation Program\nGoogle Earth Engine, USGS/3DEP/10m\n10 m, averaged to the gridMET grid\nStatic\n\n\nHigh tide flood days, Bar Harbor (station 8413320)\nNOAA CO-OPS\nDerived Product API, annual high tide flooding counts\nDaily counts, summed by calendar year\n1981-2025\n\n\n\nAll daily climate processing ran on Google Earth Engine. Only per-pixel summaries were downloaded."
+    "text": "Data\nProvider\nAccess\n\n\n\n\nPark boundaries\nNational Park Service, Land Resources Division\nArcGIS REST API\n\n\nDaily max temperature, precipitation, Energy Release Component, 1981-2025\ngridMET (Abatzoglou, 2013), ~4 km\nGoogle Earth Engine, IDAHO_EPSCOR/GRIDMET\n\n\nElevation, 10 m\nUSGS 3D Elevation Program\nGoogle Earth Engine, USGS/3DEP/10m\n\n\nHigh tide flood days, Bar Harbor (8413320), 1981-2025\nNOAA CO-OPS\nDerived Product API\n\n\nFlood thresholds and tidal datums, Bar Harbor\nNOAA CO-OPS\nMetadata API\n\n\nTidal to land elevation conversion\nNOAA VDatum\nVDatum API\n\n\n\nAll daily climate processing ran on Google Earth Engine; only per-pixel summaries were downloaded."
   },
   {
     "objectID": "site/data.html#data-quality",
     "href": "site/data.html#data-quality",
     "title": "Data",
     "section": "Data quality",
-    "text": "Data quality\n\nBoundaries: simplified at 0.001° (~100 m) from 439,548 to 5,103 vertices to stay under Earth Engine’s 10 MB request limit.\nPark pixels: pixels partly inside a boundary are included. Grand Canyon 405, Zion 52, Yosemite 218, Great Smoky Mountains 173.\nYosemite: all 184 fire-season days present in each year checked (2012-2015).\nAcadia: years missing more than 10% of gauge data (1995, 1998, 1999, 2000, 2001) are excluded. 20 of 25 normal-period years remain; the 2006-2025 record is complete."
+    "text": "Data quality\n\nBoundaries: simplified at 0.001° (~100 m) from 439,548 to 5,103 vertices for the climate analysis. Acadia’s coastal analysis used a ~5 m simplification (4,449 vertices).\nPark pixels: pixels partly inside a boundary are included. Grand Canyon 405, Zion 52, Yosemite 218, Great Smoky Mountains 173.\nCompleteness: all 184 Yosemite fire-season days are present in each year checked (2012-2015).\nAcadia gauge: 1995 and 1998-2001 are excluded (more than 10% missing). 20 of 25 normal-period years remain; 2006-2025 is complete."
   },
   {
     "objectID": "site/data.html#files",
     "href": "site/data.html#files",
     "title": "Data",
     "section": "Files",
-    "text": "Files\n\n\n\n\n\n\n\nFile\nContents\n\n\n\n\npark_boundaries.geojson\nFive park boundaries\n\n\n{PARK}_extremes.tif\nBand 1: 95th percentile threshold. Bands 2-21: extreme days per year, 2006-2025\n\n\n{PARK}_normal.tif\nAverage extreme days per year, 1981-2005\n\n\n{PARK}_elevation.tif\nMean elevation per pixel (m)\n\n\nACAD_flood_days_clean.csv\nMinor flood days per year, 1981-2025, unreliable years blanked"
+    "text": "Files\n\n\n\n\n\n\n\nFile\nContents\n\n\n\n\npark_boundaries.geojson\nFive park boundaries\n\n\n{PARK}_extremes.tif\nThreshold + extreme days per year, 2006-2025\n\n\n{PARK}_baseline_counts.tif\nExtreme days per year, 1981-2005\n\n\n{PARK}_normal.tif\nAverage extreme days per year, 1981-2005\n\n\n{PARK}_elevation.tif\nMean elevation per pixel (m)\n\n\n{PARK}_results.nc\nAll analysis layers per park\n\n\nACAD_flood_days_clean.csv\nMinor flood days per year, unreliable years blanked\n\n\nACAD_flood_levels_navd88.csv\nFlood levels on NAVD88\n\n\nACAD_flood_reach.tif / .csv\nLand reached by each flood level\n\n\nx_normal_by_window.csv, trends.csv, hotspot_share.csv, type_profiles.csv, pixel_types.csv, yearly_days.csv, yearly_x_normal.csv\nSummary tables for the site and dashboard"
   },
   {
     "objectID": "index.html",
@@ -60,7 +60,7 @@
     "href": "site/acadia.html",
     "title": "Acadia: Coastal Flooding",
     "section": "",
-    "text": "Coming soon."
+    "text": "Hazard: days when water at Bar Harbor rose above NOAA’s minor flood threshold. Normal: 3.1 days a year.\n\n\n\n2006-10\n2011-15\n2016-20\n2021-25\n\n\n\n\n2.39×\n2.90×\n4.06×\n3.81×\n\n\n\n\nMinor flood days rose by 2.2 per decade since 1981 (p &lt; 0.0001, 40 usable years).\n2021-25 averaged 11.8 flood days a year, 3.8× normal, with a peak of 25 days in 2024.\nWithin 2006-2025 alone, the rise is 2.5 days per decade but not yet significant (p = 0.109).\nMinor floods reach 105.6 ha of normally dry land, 0.73% of the park. Moderate floods reach 145.0 ha (1.01%) and major floods 206.4 ha (1.43%).\nSmall in area, growing in frequency: Acadia’s hazard concentrates in a thin shoreline strip."
   },
   {
     "objectID": "site/explore.html",
@@ -74,48 +74,69 @@
     "href": "site/methods.html",
     "title": "Methods",
     "section": "",
-    "text": "Period\nRole\n\n\n\n\nNormal period\n1981-2005\nDefines normal conditions for each pixel\n\n\nStudy period\n2006-2025\nMeasures how often that normal is exceeded\n\n\n\nThe periods do not overlap, so the threshold does not absorb the change being measured."
+    "text": "Period\nRole\n\n\n\n\nNormal period\n1981-2005\nDefines normal conditions for each location\n\n\nStudy period\n2006-2025\nFour 5-year windows: 2006-10, 2011-15, 2016-20, 2021-25\n\n\n\nThe periods do not overlap, so the threshold does not absorb the change being measured."
   },
   {
     "objectID": "site/methods.html#study-design",
     "href": "site/methods.html#study-design",
     "title": "Methods",
     "section": "",
-    "text": "Period\nRole\n\n\n\n\nNormal period\n1981-2005\nDefines normal conditions for each pixel\n\n\nStudy period\n2006-2025\nMeasures how often that normal is exceeded\n\n\n\nThe periods do not overlap, so the threshold does not absorb the change being measured."
+    "text": "Period\nRole\n\n\n\n\nNormal period\n1981-2005\nDefines normal conditions for each location\n\n\nStudy period\n2006-2025\nFour 5-year windows: 2006-10, 2011-15, 2016-20, 2021-25\n\n\n\nThe periods do not overlap, so the threshold does not absorb the change being measured."
   },
   {
     "objectID": "site/methods.html#signature-hazards",
     "href": "site/methods.html#signature-hazards",
     "title": "Methods",
     "section": "Signature hazards",
-    "text": "Signature hazards\n\n\n\n\n\n\n\n\n\n\nPark\nHazard\nSeason\nVariable\nExtreme day\n\n\n\n\nGrand Canyon\nExtreme heat\nJun-Aug\nMax temperature\nAbove the 95th percentile\n\n\nZion\nExtreme monsoon rain (flash flood trigger)\nJul-Sep\nPrecipitation, wet days\nAbove the 95th percentile\n\n\nYosemite\nFire danger\nMay-Oct\nEnergy Release Component\nAbove the 95th percentile\n\n\nGreat Smoky Mountains\nExtreme rain\nAll year\nPrecipitation, wet days\nAbove the 95th percentile\n\n\nAcadia\nCoastal flooding\nAll year\nWater level, Bar Harbor gauge\nAbove NOAA’s minor flood threshold\n\n\n\nA wet day has more than 1 mm of precipitation. Zion’s hazard is measured as the rainfall that triggers flash floods, since 4 km pixels cannot resolve slot canyons."
+    "text": "Signature hazards\n\n\n\n\n\n\n\n\n\n\nPark\nHazard\nSeason\nVariable\nExtreme day\n\n\n\n\nGrand Canyon\nExtreme heat\nJun-Aug\nMax temperature\nAbove the 95th percentile\n\n\nZion\nExtreme monsoon rain (flash flood trigger)\nJul-Sep\nPrecipitation, wet days\nAbove the 95th percentile\n\n\nYosemite\nFire danger\nMay-Oct\nEnergy Release Component\nAbove the 95th percentile\n\n\nGreat Smoky Mountains\nExtreme rain\nAll year\nPrecipitation, wet days\nAbove the 95th percentile\n\n\nAcadia\nCoastal flooding\nAll year\nWater level, Bar Harbor gauge\nAbove NOAA’s minor flood threshold\n\n\n\nA wet day has more than 1 mm of precipitation. Zion is measured through the rainfall that triggers flash floods, since 4 km pixels cannot resolve slot canyons. The study measures how often extremes occur, not how intense or long they are."
   },
   {
-    "objectID": "site/methods.html#threshold",
-    "href": "site/methods.html#threshold",
+    "objectID": "site/methods.html#extreme-day-threshold",
+    "href": "site/methods.html#extreme-day-threshold",
     "title": "Methods",
-    "section": "Threshold",
-    "text": "Threshold\nEach pixel’s 95th percentile is calculated from its own normal-period days, following the percentile approach of the ETCCDI climate-extremes indices (Zhang et al., 2011).\nWhy per pixel: within the Grand Canyon alone, the summer threshold ranges from 82.0°F on the rim to 114.7°F in the western canyon. A single fixed cutoff would never flag the rim and would flag the canyon floor on ordinary days."
+    "section": "Extreme-day threshold",
+    "text": "Extreme-day threshold\nEach pixel’s 95th percentile is calculated from its own normal-period days, following the percentile approach of the ETCCDI climate-extremes indices (Zhang et al., 2011).\nWithin the Grand Canyon alone, the summer threshold ranges from 82.0°F on the rim to 114.7°F in the western canyon. A single fixed cutoff would never flag the rim and would flag the canyon floor on ordinary days.\n\n\n\nPark\nNormal (extreme days/yr, 1981-2005)\n\n\n\n\nGrand Canyon\n4.6\n\n\nZion\n1.1\n\n\nYosemite\n9.2\n\n\nGreat Smoky Mountains\n7.9\n\n\nAcadia\n3.1\n\n\n\nGrand Canyon and Yosemite match 5% of their season days (92 and 184), confirming the thresholds behave as designed."
   },
   {
-    "objectID": "site/methods.html#extreme-days-and-normal",
-    "href": "site/methods.html#extreme-days-and-normal",
+    "objectID": "site/methods.html#analysis",
+    "href": "site/methods.html#analysis",
     "title": "Methods",
-    "section": "Extreme days and normal",
-    "text": "Extreme days and normal\nFor each year, extreme days are counted per pixel. The normal is the average count over 1981-2005.\n\n\n\nPark\nNormal (extreme days/yr)\n\n\n\n\nGrand Canyon\n4.6\n\n\nZion\n1.1\n\n\nYosemite\n9.2\n\n\nGreat Smoky Mountains\n7.9\n\n\nAcadia\n3.1\n\n\n\nGrand Canyon and Yosemite match 5% of their season days (92 and 184), confirming the thresholds behave as designed. Rain normals depend on how many wet days each pixel gets."
+    "section": "Analysis",
+    "text": "Analysis\n\n\n\n\n\n\n\n\nStep\nMethod\nOutput\n\n\n\n\nTimes normal\nAverage extreme days per 5-year window ÷ the pixel’s normal\nFour maps per park\n\n\nTrend\nMann-Kendall test and Sen’s slope per pixel over 1981-2025 (45 years); Benjamini-Hochberg false discovery rate correction across each park’s pixels; significant = adjusted p &lt; 0.05\nTrend map\n\n\nHotspots\nSevere = at least 2× normal in 2021-25; worsening = significant positive trend\nFour classes\n\n\nPressure types\nKMeans (k = 3) on times normal (2021-25), trend and elevation, standardized within each park\nThree types per park\n\n\n\nWhy 45 years: a test within 2006-2025 alone cannot detect a shift away from the normal period, and 20 variable years carry little statistical power. The 2006-2025 test is kept only to check whether the rise is still continuing.\nKMeans: k = 3 was chosen for readability and consistency. Silhouette scores at k = 3 (Grand Canyon 0.33, Zion 0.40, Yosemite 0.34, Great Smoky Mountains 0.41) show weak but real structure, so the types summarize gradients rather than sharply distinct zones."
+  },
+  {
+    "objectID": "site/methods.html#acadia",
+    "href": "site/methods.html#acadia",
+    "title": "Methods",
+    "section": "Acadia",
+    "text": "Acadia\nAcadia is measured at one tide gauge, so it has no pixel grid and is not part of the hotspot or KMeans analysis.\n\nFrequency: NOAA high tide flooding counts at Bar Harbor (days above the minor threshold, calendar years). Years missing more than 10% of data (1995, 1998-2001) are excluded. The trend uses Kendall’s tau and the Theil-Sen slope on the 40 usable years, which handle the gap correctly.\nWhere: a bathtub method. NOAA flood levels were converted to NAVD88 with NOAA VDatum, then compared with USGS 3DEP 10 m elevation. Land above everyday high tide (MHHW) and below a flood level is counted as reached by that flood.\n\n\n\n\nLevel\nElevation (m, NAVD88)\n\n\n\n\nMean higher high water\n1.654\n\n\nMinor flood\n2.293\n\n\nModerate flood\n2.558\n\n\nMajor flood\n2.963"
+  },
+  {
+    "objectID": "site/methods.html#limitations",
+    "href": "site/methods.html#limitations",
+    "title": "Methods",
+    "section": "Limitations",
+    "text": "Limitations\n\ngridMET is a modeled 4 km dataset; canyon floors and small parks are blurred.\nThe study measures frequency, not intensity or duration, and hazard conditions, not actual events or damage.\nZion’s extremes are rare (about one day a year), which limits what any trend test can detect.\nThe bathtub method ignores barriers and water flow, so flood reach is an upper estimate, and one gauge represents the whole Acadia coast.\nThe study detects change over time; it does not attribute that change to a cause."
+  },
+  {
+    "objectID": "site/methods.html#ai-use",
+    "href": "site/methods.html#ai-use",
+    "title": "Methods",
+    "section": "AI use",
+    "text": "AI use\nAn AI assistant (Claude) helped draft and debug code and discuss methods. All results were checked and interpreted by the author."
   },
   {
     "objectID": "site/methods.html#references",
     "href": "site/methods.html#references",
     "title": "Methods",
     "section": "References",
-    "text": "References\n\nAbatzoglou, J. T. (2013). Development of gridded surface meteorological data for ecological applications and modelling. International Journal of Climatology, 33(1), 121-131.\nZhang, X., et al. (2011). Indices for monitoring changes in extremes based on daily temperature and precipitation data. WIREs Climate Change, 2(6), 851-870."
+    "text": "References\n\nAbatzoglou, J. T. (2013). Development of gridded surface meteorological data for ecological applications and modelling. International Journal of Climatology, 33(1), 121-131.\nBenjamini, Y., & Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. Journal of the Royal Statistical Society: Series B, 57(1), 289-300.\nKendall, M. G. (1975). Rank Correlation Methods (4th ed.). Griffin.\nMann, H. B. (1945). Nonparametric tests against trend. Econometrica, 13(3), 245-259.\nSen, P. K. (1968). Estimates of the regression coefficient based on Kendall’s tau. Journal of the American Statistical Association, 63(324), 1379-1389.\nZhang, X., et al. (2011). Indices for monitoring changes in extremes based on daily temperature and precipitation data. WIREs Climate Change, 2(6), 851-870."
   },
   {
     "objectID": "site/yosemite.html",
     "href": "site/yosemite.html",
     "title": "Yosemite: Fire Danger",
     "section": "",
-    "text": "Coming soon."
+    "text": "Hazard: May-October days with fire danger (Energy Release Component) above the local 1981-2005 95th percentile. Normal: 9.2 days a year.\n\n\n\n2006-10\n2011-15\n2016-20\n2021-25\n\n\n\n\n4.89×\n1.86×\n4.65×\n4.12×\n\n\n\n\nHigh fire-danger days rose by 8.0 per decade since 1981, significant across 100% of the park.\n99.1% of the park is severe and worsening.\nYear to year, the count follows wet and dry years: a park average of 0.5 days in 2011, 4.6 in 2017 and 79.5 in 2020.\nPressure is highest in the lower western foothills (around 1,641 m): 5.7× normal and 11.8 more days per decade. The high country (around 2,944 m) rises slowest at 3.2× and 6.5 days per decade.\nWithin 2006-2025 alone, the rise is not still climbing: fire danger stepped up and has stayed high."
   }
 ]

@@ -6,8 +6,8 @@ title: "Methods"
 
 | | Period | Role |
 |---|---|---|
-| Normal period | 1981-2005 | Defines normal conditions for each pixel |
-| Study period | 2006-2025 | Measures how often that normal is exceeded |
+| Normal period | 1981-2005 | Defines normal conditions for each location |
+| Study period | 2006-2025 | Four 5-year windows: 2006-10, 2011-15, 2016-20, 2021-25 |
 
 The periods do not overlap, so the threshold does not absorb the change being measured.
 
@@ -21,19 +21,15 @@ The periods do not overlap, so the threshold does not absorb the change being me
 | Great Smoky Mountains | Extreme rain | All year | Precipitation, wet days | Above the 95th percentile |
 | Acadia | Coastal flooding | All year | Water level, Bar Harbor gauge | Above NOAA's minor flood threshold |
 
-A wet day has more than 1 mm of precipitation. Zion's hazard is measured as the rainfall that triggers flash floods, since 4 km pixels cannot resolve slot canyons.
+A wet day has more than 1 mm of precipitation. Zion is measured through the rainfall that triggers flash floods, since 4 km pixels cannot resolve slot canyons. The study measures how **often** extremes occur, not how intense or long they are.
 
-## Threshold
+## Extreme-day threshold
 
 Each pixel's 95th percentile is calculated from its own normal-period days, following the percentile approach of the ETCCDI climate-extremes indices (Zhang et al., 2011).
 
-**Why per pixel:** within the Grand Canyon alone, the summer threshold ranges from **82.0°F** on the rim to **114.7°F** in the western canyon. A single fixed cutoff would never flag the rim and would flag the canyon floor on ordinary days.
+Within the Grand Canyon alone, the summer threshold ranges from **82.0°F** on the rim to **114.7°F** in the western canyon. A single fixed cutoff would never flag the rim and would flag the canyon floor on ordinary days.
 
-## Extreme days and normal
-
-For each year, extreme days are counted per pixel. The normal is the average count over 1981-2005.
-
-| Park | Normal (extreme days/yr) |
+| Park | Normal (extreme days/yr, 1981-2005) |
 |---|---|
 | Grand Canyon | 4.6 |
 | Zion | 1.1 |
@@ -41,9 +37,52 @@ For each year, extreme days are counted per pixel. The normal is the average cou
 | Great Smoky Mountains | 7.9 |
 | Acadia | 3.1 |
 
-Grand Canyon and Yosemite match 5% of their season days (92 and 184), confirming the thresholds behave as designed. Rain normals depend on how many wet days each pixel gets.
+Grand Canyon and Yosemite match 5% of their season days (92 and 184), confirming the thresholds behave as designed.
+
+## Analysis
+
+| Step | Method | Output |
+|---|---|---|
+| Times normal | Average extreme days per 5-year window ÷ the pixel's normal | Four maps per park |
+| Trend | Mann-Kendall test and Sen's slope per pixel over 1981-2025 (45 years); Benjamini-Hochberg false discovery rate correction across each park's pixels; significant = adjusted p < 0.05 | Trend map |
+| Hotspots | Severe = at least 2× normal in 2021-25; worsening = significant positive trend | Four classes |
+| Pressure types | KMeans (k = 3) on times normal (2021-25), trend and elevation, standardized within each park | Three types per park |
+
+**Why 45 years:** a test within 2006-2025 alone cannot detect a shift away from the normal period, and 20 variable years carry little statistical power. The 2006-2025 test is kept only to check whether the rise is still continuing.
+
+**KMeans:** k = 3 was chosen for readability and consistency. Silhouette scores at k = 3 (Grand Canyon 0.33, Zion 0.40, Yosemite 0.34, Great Smoky Mountains 0.41) show weak but real structure, so the types summarize gradients rather than sharply distinct zones.
+
+## Acadia
+
+Acadia is measured at one tide gauge, so it has no pixel grid and is not part of the hotspot or KMeans analysis.
+
+- **Frequency:** NOAA high tide flooding counts at Bar Harbor (days above the minor threshold, calendar years). Years missing more than 10% of data (1995, 1998-2001) are excluded. The trend uses Kendall's tau and the Theil-Sen slope on the 40 usable years, which handle the gap correctly.
+- **Where:** a bathtub method. NOAA flood levels were converted to NAVD88 with NOAA VDatum, then compared with USGS 3DEP 10 m elevation. Land above everyday high tide (MHHW) and below a flood level is counted as reached by that flood.
+
+| Level | Elevation (m, NAVD88) |
+|---|---|
+| Mean higher high water | 1.654 |
+| Minor flood | 2.293 |
+| Moderate flood | 2.558 |
+| Major flood | 2.963 |
+
+## Limitations
+
+- gridMET is a modeled 4 km dataset; canyon floors and small parks are blurred.
+- The study measures frequency, not intensity or duration, and hazard conditions, not actual events or damage.
+- Zion's extremes are rare (about one day a year), which limits what any trend test can detect.
+- The bathtub method ignores barriers and water flow, so flood reach is an upper estimate, and one gauge represents the whole Acadia coast.
+- The study detects change over time; it does not attribute that change to a cause.
+
+## AI use
+
+An AI assistant (Claude) helped draft and debug code and discuss methods. All results were checked and interpreted by the author.
 
 ## References
 
 - Abatzoglou, J. T. (2013). Development of gridded surface meteorological data for ecological applications and modelling. *International Journal of Climatology*, 33(1), 121-131.
+- Benjamini, Y., & Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. *Journal of the Royal Statistical Society: Series B*, 57(1), 289-300.
+- Kendall, M. G. (1975). *Rank Correlation Methods* (4th ed.). Griffin.
+- Mann, H. B. (1945). Nonparametric tests against trend. *Econometrica*, 13(3), 245-259.
+- Sen, P. K. (1968). Estimates of the regression coefficient based on Kendall's tau. *Journal of the American Statistical Association*, 63(324), 1379-1389.
 - Zhang, X., et al. (2011). Indices for monitoring changes in extremes based on daily temperature and precipitation data. *WIREs Climate Change*, 2(6), 851-870.
