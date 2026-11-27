@@ -148,8 +148,18 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#study-design" id="toc-study-design" class="nav-link active" data-scroll-target="#study-design">Study design</a></li>
+  <li><a href="#signature-hazards" id="toc-signature-hazards" class="nav-link" data-scroll-target="#signature-hazards">Signature hazards</a></li>
+  <li><a href="#threshold" id="toc-threshold" class="nav-link" data-scroll-target="#threshold">Threshold</a></li>
+  <li><a href="#extreme-days-and-normal" id="toc-extreme-days-and-normal" class="nav-link" data-scroll-target="#extreme-days-and-normal">Extreme days and normal</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -173,9 +183,144 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Coming soon.</p>
+<section id="study-design" class="level2">
+<h2 class="anchored" data-anchor-id="study-design">Study design</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Period</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Normal period</td>
+<td>1981-2005</td>
+<td>Defines normal conditions for each pixel</td>
+</tr>
+<tr class="even">
+<td>Study period</td>
+<td>2006-2025</td>
+<td>Measures how often that normal is exceeded</td>
+</tr>
+</tbody>
+</table>
+<p>The periods do not overlap, so the threshold does not absorb the change being measured.</p>
+</section>
+<section id="signature-hazards" class="level2">
+<h2 class="anchored" data-anchor-id="signature-hazards">Signature hazards</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Park</th>
+<th>Hazard</th>
+<th>Season</th>
+<th>Variable</th>
+<th>Extreme day</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Grand Canyon</td>
+<td>Extreme heat</td>
+<td>Jun-Aug</td>
+<td>Max temperature</td>
+<td>Above the 95th percentile</td>
+</tr>
+<tr class="even">
+<td>Zion</td>
+<td>Extreme monsoon rain (flash flood trigger)</td>
+<td>Jul-Sep</td>
+<td>Precipitation, wet days</td>
+<td>Above the 95th percentile</td>
+</tr>
+<tr class="odd">
+<td>Yosemite</td>
+<td>Fire danger</td>
+<td>May-Oct</td>
+<td>Energy Release Component</td>
+<td>Above the 95th percentile</td>
+</tr>
+<tr class="even">
+<td>Great Smoky Mountains</td>
+<td>Extreme rain</td>
+<td>All year</td>
+<td>Precipitation, wet days</td>
+<td>Above the 95th percentile</td>
+</tr>
+<tr class="odd">
+<td>Acadia</td>
+<td>Coastal flooding</td>
+<td>All year</td>
+<td>Water level, Bar Harbor gauge</td>
+<td>Above NOAA’s minor flood threshold</td>
+</tr>
+</tbody>
+</table>
+<p>A wet day has more than 1 mm of precipitation. Zion’s hazard is measured as the rainfall that triggers flash floods, since 4 km pixels cannot resolve slot canyons.</p>
+</section>
+<section id="threshold" class="level2">
+<h2 class="anchored" data-anchor-id="threshold">Threshold</h2>
+<p>Each pixel’s 95th percentile is calculated from its own normal-period days, following the percentile approach of the ETCCDI climate-extremes indices (Zhang et al., 2011).</p>
+<p><strong>Why per pixel:</strong> within the Grand Canyon alone, the summer threshold ranges from <strong>82.0°F</strong> on the rim to <strong>114.7°F</strong> in the western canyon. A single fixed cutoff would never flag the rim and would flag the canyon floor on ordinary days.</p>
+</section>
+<section id="extreme-days-and-normal" class="level2">
+<h2 class="anchored" data-anchor-id="extreme-days-and-normal">Extreme days and normal</h2>
+<p>For each year, extreme days are counted per pixel. The normal is the average count over 1981-2005.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Park</th>
+<th>Normal (extreme days/yr)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Grand Canyon</td>
+<td>4.6</td>
+</tr>
+<tr class="even">
+<td>Zion</td>
+<td>1.1</td>
+</tr>
+<tr class="odd">
+<td>Yosemite</td>
+<td>9.2</td>
+</tr>
+<tr class="even">
+<td>Great Smoky Mountains</td>
+<td>7.9</td>
+</tr>
+<tr class="odd">
+<td>Acadia</td>
+<td>3.1</td>
+</tr>
+</tbody>
+</table>
+<p>Grand Canyon and Yosemite match 5% of their season days (92 and 184), confirming the thresholds behave as designed. Rain normals depend on how many wet days each pixel gets.</p>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li>Abatzoglou, J. T. (2013). Development of gridded surface meteorological data for ecological applications and modelling. <em>International Journal of Climatology</em>, 33(1), 121-131.</li>
+<li>Zhang, X., et al.&nbsp;(2011). Indices for monitoring changes in extremes based on daily temperature and precipitation data. <em>WIREs Climate Change</em>, 2(6), 851-870.</li>
+</ul>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

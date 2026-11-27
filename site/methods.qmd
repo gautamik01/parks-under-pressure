@@ -2,4 +2,48 @@
 title: "Methods"
 ---
 
-Coming soon.
+## Study design
+
+| | Period | Role |
+|---|---|---|
+| Normal period | 1981-2005 | Defines normal conditions for each pixel |
+| Study period | 2006-2025 | Measures how often that normal is exceeded |
+
+The periods do not overlap, so the threshold does not absorb the change being measured.
+
+## Signature hazards
+
+| Park | Hazard | Season | Variable | Extreme day |
+|---|---|---|---|---|
+| Grand Canyon | Extreme heat | Jun-Aug | Max temperature | Above the 95th percentile |
+| Zion | Extreme monsoon rain (flash flood trigger) | Jul-Sep | Precipitation, wet days | Above the 95th percentile |
+| Yosemite | Fire danger | May-Oct | Energy Release Component | Above the 95th percentile |
+| Great Smoky Mountains | Extreme rain | All year | Precipitation, wet days | Above the 95th percentile |
+| Acadia | Coastal flooding | All year | Water level, Bar Harbor gauge | Above NOAA's minor flood threshold |
+
+A wet day has more than 1 mm of precipitation. Zion's hazard is measured as the rainfall that triggers flash floods, since 4 km pixels cannot resolve slot canyons.
+
+## Threshold
+
+Each pixel's 95th percentile is calculated from its own normal-period days, following the percentile approach of the ETCCDI climate-extremes indices (Zhang et al., 2011).
+
+**Why per pixel:** within the Grand Canyon alone, the summer threshold ranges from **82.0°F** on the rim to **114.7°F** in the western canyon. A single fixed cutoff would never flag the rim and would flag the canyon floor on ordinary days.
+
+## Extreme days and normal
+
+For each year, extreme days are counted per pixel. The normal is the average count over 1981-2005.
+
+| Park | Normal (extreme days/yr) |
+|---|---|
+| Grand Canyon | 4.6 |
+| Zion | 1.1 |
+| Yosemite | 9.2 |
+| Great Smoky Mountains | 7.9 |
+| Acadia | 3.1 |
+
+Grand Canyon and Yosemite match 5% of their season days (92 and 184), confirming the thresholds behave as designed. Rain normals depend on how many wet days each pixel gets.
+
+## References
+
+- Abatzoglou, J. T. (2013). Development of gridded surface meteorological data for ecological applications and modelling. *International Journal of Climatology*, 33(1), 121-131.
+- Zhang, X., et al. (2011). Indices for monitoring changes in extremes based on daily temperature and precipitation data. *WIREs Climate Change*, 2(6), 851-870.

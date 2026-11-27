@@ -148,8 +148,16 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sources" id="toc-sources" class="nav-link active" data-scroll-target="#sources">Sources</a></li>
+  <li><a href="#data-quality" id="toc-data-quality" class="nav-link" data-scroll-target="#data-quality">Data quality</a></li>
+  <li><a href="#files" id="toc-files" class="nav-link" data-scroll-target="#files">Files</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -173,9 +181,106 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>Coming soon.</p>
+<section id="sources" class="level2">
+<h2 class="anchored" data-anchor-id="sources">Sources</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Data</th>
+<th>Provider</th>
+<th>Access</th>
+<th>Resolution</th>
+<th>Years used</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Park boundaries</td>
+<td>National Park Service, Land Resources Division</td>
+<td>ArcGIS REST API</td>
+<td>Legislated boundary polygons</td>
+<td>Current</td>
+</tr>
+<tr class="even">
+<td>Daily climate: max temperature (<code>tmmx</code>), precipitation (<code>pr</code>), Energy Release Component (<code>erc</code>)</td>
+<td>gridMET (Abatzoglou, 2013)</td>
+<td>Google Earth Engine, <code>IDAHO_EPSCOR/GRIDMET</code></td>
+<td>1/24° (~4 km), daily</td>
+<td>1981-2025</td>
+</tr>
+<tr class="odd">
+<td>Elevation</td>
+<td>USGS 3D Elevation Program</td>
+<td>Google Earth Engine, <code>USGS/3DEP/10m</code></td>
+<td>10 m, averaged to the gridMET grid</td>
+<td>Static</td>
+</tr>
+<tr class="even">
+<td>High tide flood days, Bar Harbor (station 8413320)</td>
+<td>NOAA CO-OPS</td>
+<td>Derived Product API, annual high tide flooding counts</td>
+<td>Daily counts, summed by calendar year</td>
+<td>1981-2025</td>
+</tr>
+</tbody>
+</table>
+<p>All daily climate processing ran on Google Earth Engine. Only per-pixel summaries were downloaded.</p>
+</section>
+<section id="data-quality" class="level2">
+<h2 class="anchored" data-anchor-id="data-quality">Data quality</h2>
+<ul>
+<li><strong>Boundaries:</strong> simplified at 0.001° (~100 m) from 439,548 to 5,103 vertices to stay under Earth Engine’s 10 MB request limit.</li>
+<li><strong>Park pixels:</strong> pixels partly inside a boundary are included. Grand Canyon 405, Zion 52, Yosemite 218, Great Smoky Mountains 173.</li>
+<li><strong>Yosemite:</strong> all 184 fire-season days present in each year checked (2012-2015).</li>
+<li><strong>Acadia:</strong> years missing more than 10% of gauge data (1995, 1998, 1999, 2000, 2001) are excluded. 20 of 25 normal-period years remain; the 2006-2025 record is complete.</li>
+</ul>
+</section>
+<section id="files" class="level2">
+<h2 class="anchored" data-anchor-id="files">Files</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>park_boundaries.geojson</code></td>
+<td>Five park boundaries</td>
+</tr>
+<tr class="even">
+<td><code>{PARK}_extremes.tif</code></td>
+<td>Band 1: 95th percentile threshold. Bands 2-21: extreme days per year, 2006-2025</td>
+</tr>
+<tr class="odd">
+<td><code>{PARK}_normal.tif</code></td>
+<td>Average extreme days per year, 1981-2005</td>
+</tr>
+<tr class="even">
+<td><code>{PARK}_elevation.tif</code></td>
+<td>Mean elevation per pixel (m)</td>
+</tr>
+<tr class="odd">
+<td><code>ACAD_flood_days_clean.csv</code></td>
+<td>Minor flood days per year, 1981-2025, unreliable years blanked</td>
+</tr>
+</tbody>
+</table>
 
 
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

@@ -2,4 +2,30 @@
 title: "Data"
 ---
 
-Coming soon.
+## Sources
+
+| Data | Provider | Access | Resolution | Years used |
+|---|---|---|---|---|
+| Park boundaries | National Park Service, Land Resources Division | ArcGIS REST API | Legislated boundary polygons | Current |
+| Daily climate: max temperature (`tmmx`), precipitation (`pr`), Energy Release Component (`erc`) | gridMET (Abatzoglou, 2013) | Google Earth Engine, `IDAHO_EPSCOR/GRIDMET` | 1/24° (~4 km), daily | 1981-2025 |
+| Elevation | USGS 3D Elevation Program | Google Earth Engine, `USGS/3DEP/10m` | 10 m, averaged to the gridMET grid | Static |
+| High tide flood days, Bar Harbor (station 8413320) | NOAA CO-OPS | Derived Product API, annual high tide flooding counts | Daily counts, summed by calendar year | 1981-2025 |
+
+All daily climate processing ran on Google Earth Engine. Only per-pixel summaries were downloaded.
+
+## Data quality
+
+- **Boundaries:** simplified at 0.001° (~100 m) from 439,548 to 5,103 vertices to stay under Earth Engine's 10 MB request limit.
+- **Park pixels:** pixels partly inside a boundary are included. Grand Canyon 405, Zion 52, Yosemite 218, Great Smoky Mountains 173.
+- **Yosemite:** all 184 fire-season days present in each year checked (2012-2015).
+- **Acadia:** years missing more than 10% of gauge data (1995, 1998, 1999, 2000, 2001) are excluded. 20 of 25 normal-period years remain; the 2006-2025 record is complete.
+
+## Files
+
+| File | Contents |
+|---|---|
+| `park_boundaries.geojson` | Five park boundaries |
+| `{PARK}_extremes.tif` | Band 1: 95th percentile threshold. Bands 2-21: extreme days per year, 2006-2025 |
+| `{PARK}_normal.tif` | Average extreme days per year, 1981-2005 |
+| `{PARK}_elevation.tif` | Mean elevation per pixel (m) |
+| `ACAD_flood_days_clean.csv` | Minor flood days per year, 1981-2025, unreliable years blanked |
