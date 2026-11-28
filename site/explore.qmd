@@ -1,5 +1,14 @@
 ---
-title: "Explore"
+pagetitle: "Explore · Parks Under Climate Pressure"
+page-layout: custom
+toc: false
+jupyter: python3
+execute:
+  echo: false
+  warning: false
 ---
 
-Coming soon.
+```{python}
+from explore_page import explore_page
+explore_page()
+```

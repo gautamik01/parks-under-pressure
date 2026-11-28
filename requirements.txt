@@ -1,0 +1,29 @@
+# Python 3.11+. Install with: pip install -r requirements.txt
+# Data collection
+earthengine-api
+geemap
+requests
+osmnx
+
+# Analysis
+numpy
+pandas
+scipy>=1.11
+pymannkendall
+scikit-learn
+geopandas
+pyproj
+shapely
+xarray
+rioxarray
+rasterio
+contourpy
+
+# Maps, charts and the website
+matplotlib
+plotly
+folium
+branca
+jinja2
+ipython
+jupyterlab

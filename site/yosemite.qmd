@@ -15,7 +15,7 @@ park_page("YOSE", story=[
     "High fire-danger days rose by <b>8.0 per decade since 1981</b>, significant across 100% of the park.",
     "<b>99.1%</b> of the park is severe and worsening: at least twice normal now, with a significant rise.",
     "The count follows wet and dry years: a park average of 0.5 days in 2011, 4.6 in 2017 and 79.5 in 2020.",
-    "Pressure is highest in the lower western foothills (around 1,640 m): 5.7× normal and 11.8 more days per decade. The high country rises slowest.",
+    "Pressure is highest in the lower western foothills (around 5,400 ft): 5.7× normal and 11.8 more days per decade. The high country rises slowest.",
     "Within 2006-2025 alone, the rise is not still climbing: fire danger stepped up and has stayed high.",
 ])
 ```

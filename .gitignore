@@ -18,3 +18,5 @@ for_claude.zip
 Thumbs.db
 .DS_Store
 desktop.ini
+/.quarto/
+**/*.quarto_ipynb

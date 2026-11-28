@@ -1,38 +1,31 @@
 [
   {
-    "objectID": "site/explore.html",
-    "href": "site/explore.html",
-    "title": "Explore",
-    "section": "",
-    "text": "Coming soon."
-  },
-  {
     "objectID": "site/data.html",
     "href": "site/data.html",
     "title": "Data",
     "section": "",
-    "text": "Data\nProvider\nAccessed through\n\n\n\n\nPark boundaries\nNational Park Service, Land Resources Division\nArcGIS REST API\n\n\nDaily max temperature, precipitation, Energy Release Component, 1981-2025\ngridMET (Abatzoglou, 2013), ~4 km\nGoogle Earth Engine\n\n\nElevation, 10 m\nUSGS 3D Elevation Program\nGoogle Earth Engine\n\n\nHigh tide flood days, 1981-2025\nNOAA CO-OPS, Bar Harbor station 8413320\nDerived Product API\n\n\nFlood thresholds and tidal datums\nNOAA CO-OPS\nMetadata API\n\n\nTidal to land elevation conversion\nNOAA VDatum\nVDatum API\n\n\nState boundaries (1:20 million, 2023)\nUS Census Bureau cartographic boundary files\nDirect download\n\n\nBasemap\nCARTO Positron, © OpenStreetMap contributors\nCARTO basemap API\n\n\n\nDaily climate and elevation were processed on Google Earth Engine; only per-pixel summaries were downloaded."
+    "text": "Data\nProvider\nAccessed through\n\n\n\n\nPark boundaries\nNational Park Service, Land Resources Division\nArcGIS REST API\n\n\nDaily max temperature, precipitation, Energy Release Component, 1981-2025\ngridMET (Abatzoglou, 2013), ~4 km\nGoogle Earth Engine\n\n\nElevation, 10 m\nUSGS 3D Elevation Program\nGoogle Earth Engine\n\n\nHigh tide flood days, 1981-2025\nNOAA CO-OPS, Bar Harbor station 8413320\nDerived Product API\n\n\nFlood thresholds and tidal datums\nNOAA CO-OPS\nMetadata API\n\n\nTidal to land elevation conversion\nNOAA VDatum\nVDatum API\n\n\nPeaks, lakes, rivers, viewpoints\nOpenStreetMap contributors\nOSMnx (Overpass API)\n\n\nState boundaries (1:20 million, 2023)\nUS Census Bureau cartographic boundary files\nDirect download\n\n\nBasemap\nCARTO Positron, © OpenStreetMap contributors\nCARTO basemap API\n\n\n\nDaily climate and elevation were processed on Google Earth Engine; only per-pixel summaries were downloaded."
   },
   {
     "objectID": "site/data.html#sources",
     "href": "site/data.html#sources",
     "title": "Data",
     "section": "",
-    "text": "Data\nProvider\nAccessed through\n\n\n\n\nPark boundaries\nNational Park Service, Land Resources Division\nArcGIS REST API\n\n\nDaily max temperature, precipitation, Energy Release Component, 1981-2025\ngridMET (Abatzoglou, 2013), ~4 km\nGoogle Earth Engine\n\n\nElevation, 10 m\nUSGS 3D Elevation Program\nGoogle Earth Engine\n\n\nHigh tide flood days, 1981-2025\nNOAA CO-OPS, Bar Harbor station 8413320\nDerived Product API\n\n\nFlood thresholds and tidal datums\nNOAA CO-OPS\nMetadata API\n\n\nTidal to land elevation conversion\nNOAA VDatum\nVDatum API\n\n\nState boundaries (1:20 million, 2023)\nUS Census Bureau cartographic boundary files\nDirect download\n\n\nBasemap\nCARTO Positron, © OpenStreetMap contributors\nCARTO basemap API\n\n\n\nDaily climate and elevation were processed on Google Earth Engine; only per-pixel summaries were downloaded."
+    "text": "Data\nProvider\nAccessed through\n\n\n\n\nPark boundaries\nNational Park Service, Land Resources Division\nArcGIS REST API\n\n\nDaily max temperature, precipitation, Energy Release Component, 1981-2025\ngridMET (Abatzoglou, 2013), ~4 km\nGoogle Earth Engine\n\n\nElevation, 10 m\nUSGS 3D Elevation Program\nGoogle Earth Engine\n\n\nHigh tide flood days, 1981-2025\nNOAA CO-OPS, Bar Harbor station 8413320\nDerived Product API\n\n\nFlood thresholds and tidal datums\nNOAA CO-OPS\nMetadata API\n\n\nTidal to land elevation conversion\nNOAA VDatum\nVDatum API\n\n\nPeaks, lakes, rivers, viewpoints\nOpenStreetMap contributors\nOSMnx (Overpass API)\n\n\nState boundaries (1:20 million, 2023)\nUS Census Bureau cartographic boundary files\nDirect download\n\n\nBasemap\nCARTO Positron, © OpenStreetMap contributors\nCARTO basemap API\n\n\n\nDaily climate and elevation were processed on Google Earth Engine; only per-pixel summaries were downloaded."
   },
   {
     "objectID": "site/data.html#data-quality",
     "href": "site/data.html#data-quality",
     "title": "Data",
     "section": "Data quality",
-    "text": "Data quality\n\nBoundaries: simplified at 0.001° (~100 m) from 439,548 to 5,103 vertices for the climate analysis; ~5 m (4,449 vertices) for Acadia’s coastal analysis.\nPark pixels: pixels partly inside a boundary are included. Grand Canyon 405, Zion 52, Yosemite 218, Great Smoky Mountains 173.\nCompleteness: all 184 Yosemite fire-season days are present in each year checked (2012-2015).\nAcadia gauge: 1995 and 1998-2001 are excluded (more than 10% of days missing). 20 of 25 normal-period years remain; 2006-2025 is complete."
+    "text": "Data quality\n\nBoundaries: simplified at 0.001° (~100 m) from 439,548 to 5,103 vertices for the climate analysis; ~5 m (4,449 vertices) for Acadia’s coastal analysis.\nPark pixels: pixels partly inside a boundary are included. Grand Canyon 405, Zion 52, Yosemite 218, Great Smoky Mountains 173.\nCompleteness: all 184 Yosemite fire-season days are present in each year checked (2012-2015).\nLandmarks: OpenStreetMap features with a name, clipped to each park plus about 2 km. Peak elevations are stored as text in OpenStreetMap and were converted to numbers; peaks without one are shown without an elevation.\nAcadia gauge: 1995 and 1998-2001 are excluded (more than 10% of days missing). 20 of 25 normal-period years remain; 2006-2025 is complete."
   },
   {
     "objectID": "site/data.html#files",
     "href": "site/data.html#files",
     "title": "Data",
     "section": "Files",
-    "text": "Files\n\n\n\n\n\n\n\nFile\nContents\n\n\n\n\npark_boundaries.geojson\nFive park boundaries\n\n\n{PARK}_extremes.tif\nThreshold + extreme days per year, 2006-2025\n\n\n{PARK}_baseline_counts.tif\nExtreme days per year, 1981-2005\n\n\n{PARK}_normal.tif\nAverage extreme days per year, 1981-2005\n\n\n{PARK}_elevation.tif\nMean elevation per pixel (m)\n\n\n{PARK}_results.nc\nAll analysis layers per park\n\n\nACAD_flood_days_clean.csv\nMinor flood days per year, unreliable years blanked\n\n\nACAD_flood_levels_navd88.csv\nFlood levels on NAVD88\n\n\nACAD_flood_reach.tif / .csv\nLand reached by each flood level\n\n\nx_normal_by_window.csv, trends.csv, hotspot_share.csv, type_profiles.csv, pixel_types.csv, yearly_days.csv, yearly_x_normal.csv\nSummary tables for the site and dashboard"
+    "text": "Files\nAll files are in the data/ folder. {PARK} stands for the park code: GRCA (Grand Canyon), ZION, YOSE (Yosemite), GRSM (Great Smoky Mountains), ACAD (Acadia).\n\n\n\n\n\n\n\nFile\nContents\n\n\n\n\npark_boundaries.geojson\nFive park boundaries\n\n\n{PARK}_extremes.tif\nThreshold + extreme days per year, 2006-2025\n\n\n{PARK}_baseline_counts.tif\nExtreme days per year, 1981-2005\n\n\n{PARK}_normal.tif\nAverage extreme days per year, 1981-2005\n\n\n{PARK}_elevation.tif\nMean elevation per pixel (m)\n\n\n{PARK}_dem250.tif\n3DEP elevation resampled to 250 m, for contours and the section\n\n\n{PARK}_results.nc\nAll analysis layers per park\n\n\nACAD_flood_days.csv\nNOAA minor, moderate and major flood days per year, as downloaded\n\n\nACAD_flood_days_clean.csv\nMinor flood days per year, unreliable years blanked\n\n\nACAD_flood_levels_navd88.csv\nFlood levels on NAVD88\n\n\nACAD_flood_reach.tif / .csv\nLand reached by each flood level\n\n\nx_normal_by_window.csv, trends.csv, hotspot_share.csv, type_profiles.csv, pixel_types.csv, yearly_days.csv, yearly_x_normal.csv\nSummary tables for the site and dashboard\n\n\nweb/pixels.geojson, web/parks.geojson, web/acadia_flood_reach.geojson, web/landmarks_{PARK}.geojson, web/states.geojson\nMap layers for the website"
   },
   {
     "objectID": "site/methods.html",
@@ -70,25 +63,32 @@
     "text": "Analysis\n\n\n\n\n\n\n\n\nStep\nMethod\nOutput\n\n\n\n\nTimes normal\nAverage extreme days per 5-year window ÷ the pixel’s normal\nFour maps per park\n\n\nTrend\nMann-Kendall test and Sen’s slope per pixel over 1981-2025 (45 years); Benjamini-Hochberg false discovery rate correction across each park’s pixels; significant = adjusted p &lt; 0.05\nTrend map\n\n\nHotspots\nSevere = at least 2× normal in 2021-25; worsening = significant positive trend\nFour classes\n\n\nPressure types\nKMeans (k = 3) on times normal (2021-25), trend and elevation, standardized within each park\nThree types per park\n\n\n\nWhy 45 years: a test within 2006-2025 alone cannot detect a shift away from the normal period, and 20 variable years carry little statistical power. The 2006-2025 test is kept only to check whether the rise is still continuing.\nKMeans: k = 3 was chosen for readability and consistency. Silhouette scores at k = 3 (Grand Canyon 0.33, Zion 0.40, Yosemite 0.34, Great Smoky Mountains 0.41) show weak but real structure, so the types summarize gradients rather than sharply distinct zones."
   },
   {
+    "objectID": "site/methods.html#reading-the-maps",
+    "href": "site/methods.html#reading-the-maps",
+    "title": "Methods",
+    "section": "Reading the maps",
+    "text": "Reading the maps\n\n\n\n\n\n\n\nMap element\nHow it is made\n\n\n\n\nCell colors\nTimes normal in seven steps: below 1, 1-1.5, 1.5-2, 2-3, 3-4, 4-6, 6 and above. Steps keep differences readable where a smooth ramp blurs them\n\n\nRed dashed outline\nCells with a significant rise since 1981 (adjusted p &lt; 0.05), merged into one outline\n\n\nRed solid outline\nThe highest-pressure zone: the KMeans type with the highest times normal and trend\n\n\nSection A → B\nA line through the middle of the park’s cells along its longest direction (principal axis, EPSG:5070, 14 slices). 220 points sampled; elevation from 3DEP resampled to 250 m; fill colored by the cell under each point\n\n\nContours (off by default)\nTraced from the 250 m elevation grid after light smoothing (one cell). Every 1,000 ft; 500 ft for Zion\n\n\nLandmarks\nPeaks, lakes, rivers and viewpoints from OpenStreetMap. Famous and highest peaks first; the rest appear as you zoom in, and overlapping labels are hidden\n\n\nKey map\nPark outline with the highest-pressure zone (Acadia: where minor floods concentrate)\n\n\nUnits\nHeights in feet and distances in miles, converted from the source meters"
+  },
+  {
     "objectID": "site/methods.html#acadia",
     "href": "site/methods.html#acadia",
     "title": "Methods",
     "section": "Acadia",
-    "text": "Acadia\nAcadia is measured at one tide gauge, so it has no pixel grid and is not part of the hotspot or KMeans analysis.\n\nFrequency: NOAA high tide flooding counts at Bar Harbor (days above the minor threshold, calendar years). Years missing more than 10% of data (1995, 1998-2001) are excluded. The trend uses Kendall’s tau and the Theil-Sen slope on the 40 usable years, which handle the gap correctly.\nWhere: a bathtub method. NOAA flood levels were converted to NAVD88 with NOAA VDatum, then compared with USGS 3DEP 10 m elevation. Land above everyday high tide (MHHW) and below a flood level is counted as reached by that flood.\n\n\n\n\nLevel\nElevation (m, NAVD88)\n\n\n\n\nMean higher high water\n1.654\n\n\nMinor flood\n2.293\n\n\nModerate flood\n2.558\n\n\nMajor flood\n2.963"
+    "text": "Acadia\nAcadia is measured at one tide gauge, so it has no pixel grid and is not part of the hotspot or KMeans analysis.\n\nFrequency: NOAA high tide flooding counts at Bar Harbor (days above the minor threshold, calendar years). Years missing more than 10% of data (1995, 1998-2001) are excluded. The trend uses Kendall’s tau and the Theil-Sen slope on the 40 usable years, which handle the gap correctly.\nWhere: a bathtub method. NOAA flood levels were converted to NAVD88 with NOAA VDatum, then compared with USGS 3DEP 10 m elevation. Land above everyday high tide (MHHW) and below a flood level is counted as reached by that flood.\n\n\n\n\nLevel\nElevation, NAVD88\n\n\n\n\nMean higher high water\n5.43 ft (1.654 m)\n\n\nMinor flood\n7.52 ft (2.293 m)\n\n\nModerate flood\n8.39 ft (2.558 m)\n\n\nMajor flood\n9.72 ft (2.963 m)\n\n\n\n\nHow often each piece of land floods: land reached by minor floods is counted as under water on every day the gauge passes the minor level; moderate-flood land on moderate days; major-flood land on major days. Counts come from NOAA’s yearly minor, moderate and major totals, averaged per window.\n\n\n\n\n\n\n\n\n\n\nDays a year\nMinor-flood land\nModerate-flood land\nMajor-flood land\n\n\n\n\nNormal, 1981-2005\n3.1\n0\n0\n\n\n2006-10\n7.4\n0.2\n0\n\n\n2011-15\n9.0\n0.2\n0\n\n\n2016-20\n12.6\n0.6\n0\n\n\n2021-25\n11.8\n0.8\n0\n\n\n\n\nWhere floods concentrate: minor-flood patches within 250 m of each other are grouped; the three largest groups are outlined and labeled with their share of minor-flood land. The website map uses the 30 m reach layer, so these shares are approximate."
   },
   {
     "objectID": "site/methods.html#limitations",
     "href": "site/methods.html#limitations",
     "title": "Methods",
     "section": "Limitations",
-    "text": "Limitations\n\ngridMET is a modeled 4 km dataset; canyon floors and small parks are blurred.\nThe study measures frequency, not intensity or duration, and hazard conditions, not actual events or damage.\nZion’s extremes are rare (about one day a year), which limits what any trend test can detect.\nThe bathtub method ignores barriers and water flow, so flood reach is an upper estimate, and one gauge represents the whole Acadia coast.\nThe study detects change over time; it does not attribute that change to a cause."
+    "text": "Limitations\n\ngridMET is a modeled 4 km dataset; canyon floors and small parks are blurred.\nThe study measures frequency, not intensity or duration, and hazard conditions, not actual events or damage.\nZion’s extremes are rare (about one day a year), which limits what any trend test can detect.\nThe bathtub method ignores barriers and water flow, so flood reach is an upper estimate, and one gauge represents the whole Acadia coast.\nAcadia’s days under water assume that every day the gauge passes a level reaches all land below it, which overstates how often sheltered land floods.\nThe study detects change over time; it does not attribute that change to a cause."
   },
   {
     "objectID": "site/methods.html#ai-use",
     "href": "site/methods.html#ai-use",
     "title": "Methods",
     "section": "AI use",
-    "text": "AI use\nAn AI assistant (Claude) helped draft and debug code and discuss methods. All results were checked and interpreted by the author."
+    "text": "AI use\nAn AI assistant (Claude) helped draft and debug the analysis and website code and discuss methods. All results were checked and interpreted by the author."
   },
   {
     "objectID": "site/methods.html#references",

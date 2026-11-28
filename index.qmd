@@ -108,7 +108,7 @@ panel_css = """
            box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 14px 36px rgba(0,0,0,.08); }
   #panel .eyebrow { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: #8a8a8a; }
   #panel h1 { font-size: 36px; font-weight: 700; letter-spacing: -.03em; line-height: 1; margin: 12px 0 18px; }
-  #panel .lede { font-size: 13.5px; line-height: 1.6; color: #4a4a4a; margin: 0 0 20px; }
+  #panel .rq { font-size: 15px; font-weight: 500; line-height: 1.5; letter-spacing: -.005em; color: #111; margin: 0 0 22px; }
   #panel .buttons { display: flex; gap: 6px; margin: 0 0 30px; }
   #panel .btn { flex: 1 1 auto; text-align: center; background: #111; color: #fff; text-decoration: none;
                 font-size: 12px; font-weight: 500; padding: 8px 10px; border-radius: 6px;
@@ -143,8 +143,8 @@ panel_html = f"""
 <div id="panel">
   <div class="eyebrow">MUSA 5500 · Final project</div>
   <h1>Parks Under<br>Climate Pressure</h1>
-  <p class="lede">Every park has its own normal. This project learns what normal looked like in five
-  national parks between 1981 and 2005, then counts how often each park's signature hazard now goes beyond it.</p>
+  <p class="rq">Measuring how often each park's signature climate hazard goes beyond its own
+  1981-2005 normal, and mapping where within each park that pressure is building.</p>
   <div class="buttons">
     <a class="btn" href="site/how-it-works.html" target="_top">How it works</a>
     <a class="btn" href="site/explore.html" target="_top">Explore</a>

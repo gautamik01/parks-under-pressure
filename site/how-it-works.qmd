@@ -1,4 +1,14 @@
 ---
-title: "How it works"
-subtitle: "The method, one idea at a time"
+pagetitle: "How it works · Parks Under Climate Pressure"
+page-layout: custom
+toc: false
+jupyter: python3
+execute:
+  echo: false
+  warning: false
 ---
+
+```{python}
+from how_steps import steps
+steps()
+```

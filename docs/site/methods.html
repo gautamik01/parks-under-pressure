@@ -340,6 +340,55 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Why 45 years:</strong> a test within 2006-2025 alone cannot detect a shift away from the normal period, and 20 variable years carry little statistical power. The 2006-2025 test is kept only to check whether the rise is still continuing.</p>
 <p><strong>KMeans:</strong> k = 3 was chosen for readability and consistency. Silhouette scores at k = 3 (Grand Canyon 0.33, Zion 0.40, Yosemite 0.34, Great Smoky Mountains 0.41) show weak but real structure, so the types summarize gradients rather than sharply distinct zones.</p>
 </section>
+<section id="reading-the-maps" class="level2">
+<h2 class="anchored" data-anchor-id="reading-the-maps">Reading the maps</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Map element</th>
+<th>How it is made</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cell colors</td>
+<td>Times normal in seven steps: below 1, 1-1.5, 1.5-2, 2-3, 3-4, 4-6, 6 and above. Steps keep differences readable where a smooth ramp blurs them</td>
+</tr>
+<tr class="even">
+<td>Red dashed outline</td>
+<td>Cells with a significant rise since 1981 (adjusted p &lt; 0.05), merged into one outline</td>
+</tr>
+<tr class="odd">
+<td>Red solid outline</td>
+<td>The highest-pressure zone: the KMeans type with the highest times normal and trend</td>
+</tr>
+<tr class="even">
+<td>Section A → B</td>
+<td>A line through the middle of the park’s cells along its longest direction (principal axis, EPSG:5070, 14 slices). 220 points sampled; elevation from 3DEP resampled to 250 m; fill colored by the cell under each point</td>
+</tr>
+<tr class="odd">
+<td>Contours (off by default)</td>
+<td>Traced from the 250 m elevation grid after light smoothing (one cell). Every 1,000 ft; 500 ft for Zion</td>
+</tr>
+<tr class="even">
+<td>Landmarks</td>
+<td>Peaks, lakes, rivers and viewpoints from OpenStreetMap. Famous and highest peaks first; the rest appear as you zoom in, and overlapping labels are hidden</td>
+</tr>
+<tr class="odd">
+<td>Key map</td>
+<td>Park outline with the highest-pressure zone (Acadia: where minor floods concentrate)</td>
+</tr>
+<tr class="even">
+<td>Units</td>
+<td>Heights in feet and distances in miles, converted from the source meters</td>
+</tr>
+</tbody>
+</table>
+</section>
 <section id="acadia" class="level2">
 <h2 class="anchored" data-anchor-id="acadia">Acadia</h2>
 <p>Acadia is measured at one tide gauge, so it has no pixel grid and is not part of the hotspot or KMeans analysis.</p>
@@ -351,28 +400,82 @@ ul.task-list li input[type="checkbox"] {
 <thead>
 <tr class="header">
 <th>Level</th>
-<th>Elevation (m, NAVD88)</th>
+<th>Elevation, NAVD88</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>Mean higher high water</td>
-<td>1.654</td>
+<td>5.43 ft (1.654 m)</td>
 </tr>
 <tr class="even">
 <td>Minor flood</td>
-<td>2.293</td>
+<td>7.52 ft (2.293 m)</td>
 </tr>
 <tr class="odd">
 <td>Moderate flood</td>
-<td>2.558</td>
+<td>8.39 ft (2.558 m)</td>
 </tr>
 <tr class="even">
 <td>Major flood</td>
-<td>2.963</td>
+<td>9.72 ft (2.963 m)</td>
 </tr>
 </tbody>
 </table>
+<ul>
+<li><strong>How often each piece of land floods:</strong> land reached by minor floods is counted as under water on every day the gauge passes the minor level; moderate-flood land on moderate days; major-flood land on major days. Counts come from NOAA’s yearly minor, moderate and major totals, averaged per window.</li>
+</ul>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Days a year</th>
+<th>Minor-flood land</th>
+<th>Moderate-flood land</th>
+<th>Major-flood land</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Normal, 1981-2005</td>
+<td>3.1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>2006-10</td>
+<td>7.4</td>
+<td>0.2</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>2011-15</td>
+<td>9.0</td>
+<td>0.2</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>2016-20</td>
+<td>12.6</td>
+<td>0.6</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>2021-25</td>
+<td>11.8</td>
+<td>0.8</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Where floods concentrate:</strong> minor-flood patches within 250 m of each other are grouped; the three largest groups are outlined and labeled with their share of minor-flood land. The website map uses the 30 m reach layer, so these shares are approximate.</li>
+</ul>
 </section>
 <section id="limitations" class="level2">
 <h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
@@ -381,12 +484,13 @@ ul.task-list li input[type="checkbox"] {
 <li>The study measures frequency, not intensity or duration, and hazard conditions, not actual events or damage.</li>
 <li>Zion’s extremes are rare (about one day a year), which limits what any trend test can detect.</li>
 <li>The bathtub method ignores barriers and water flow, so flood reach is an upper estimate, and one gauge represents the whole Acadia coast.</li>
+<li>Acadia’s days under water assume that every day the gauge passes a level reaches all land below it, which overstates how often sheltered land floods.</li>
 <li>The study detects change over time; it does not attribute that change to a cause.</li>
 </ul>
 </section>
 <section id="ai-use" class="level2">
 <h2 class="anchored" data-anchor-id="ai-use">AI use</h2>
-<p>An AI assistant (Claude) helped draft and debug code and discuss methods. All results were checked and interpreted by the author.</p>
+<p>An AI assistant (Claude) helped draft and debug the analysis and website code and discuss methods. All results were checked and interpreted by the author.</p>
 </section>
 <section id="references" class="level2">
 <h2 class="anchored" data-anchor-id="references">References</h2>

@@ -52,6 +52,19 @@ Grand Canyon and Yosemite match 5% of their season days (92 and 184), confirming
 
 **KMeans:** k = 3 was chosen for readability and consistency. Silhouette scores at k = 3 (Grand Canyon 0.33, Zion 0.40, Yosemite 0.34, Great Smoky Mountains 0.41) show weak but real structure, so the types summarize gradients rather than sharply distinct zones.
 
+## Reading the maps
+
+| Map element | How it is made |
+|---|---|
+| Cell colors | Times normal in seven steps: below 1, 1-1.5, 1.5-2, 2-3, 3-4, 4-6, 6 and above. Steps keep differences readable where a smooth ramp blurs them |
+| Red dashed outline | Cells with a significant rise since 1981 (adjusted p < 0.05), merged into one outline |
+| Red solid outline | The highest-pressure zone: the KMeans type with the highest times normal and trend |
+| Section A → B | A line through the middle of the park's cells along its longest direction (principal axis, EPSG:5070, 14 slices). 220 points sampled; elevation from 3DEP resampled to 250 m; fill colored by the cell under each point |
+| Contours (off by default) | Traced from the 250 m elevation grid after light smoothing (one cell). Every 1,000 ft; 500 ft for Zion |
+| Landmarks | Peaks, lakes, rivers and viewpoints from OpenStreetMap. Famous and highest peaks first; the rest appear as you zoom in, and overlapping labels are hidden |
+| Key map | Park outline with the highest-pressure zone (Acadia: where minor floods concentrate) |
+| Units | Heights in feet and distances in miles, converted from the source meters |
+
 ## Acadia
 
 Acadia is measured at one tide gauge, so it has no pixel grid and is not part of the hotspot or KMeans analysis.
@@ -59,12 +72,24 @@ Acadia is measured at one tide gauge, so it has no pixel grid and is not part of
 - **Frequency:** NOAA high tide flooding counts at Bar Harbor (days above the minor threshold, calendar years). Years missing more than 10% of data (1995, 1998-2001) are excluded. The trend uses Kendall's tau and the Theil-Sen slope on the 40 usable years, which handle the gap correctly.
 - **Where:** a bathtub method. NOAA flood levels were converted to NAVD88 with NOAA VDatum, then compared with USGS 3DEP 10 m elevation. Land above everyday high tide (MHHW) and below a flood level is counted as reached by that flood.
 
-| Level | Elevation (m, NAVD88) |
+| Level | Elevation, NAVD88 |
 |---|---|
-| Mean higher high water | 1.654 |
-| Minor flood | 2.293 |
-| Moderate flood | 2.558 |
-| Major flood | 2.963 |
+| Mean higher high water | 5.43 ft (1.654 m) |
+| Minor flood | 7.52 ft (2.293 m) |
+| Moderate flood | 8.39 ft (2.558 m) |
+| Major flood | 9.72 ft (2.963 m) |
+
+- **How often each piece of land floods:** land reached by minor floods is counted as under water on every day the gauge passes the minor level; moderate-flood land on moderate days; major-flood land on major days. Counts come from NOAA's yearly minor, moderate and major totals, averaged per window.
+
+| Days a year | Minor-flood land | Moderate-flood land | Major-flood land |
+|---|---|---|---|
+| Normal, 1981-2005 | 3.1 | 0 | 0 |
+| 2006-10 | 7.4 | 0.2 | 0 |
+| 2011-15 | 9.0 | 0.2 | 0 |
+| 2016-20 | 12.6 | 0.6 | 0 |
+| 2021-25 | 11.8 | 0.8 | 0 |
+
+- **Where floods concentrate:** minor-flood patches within 250 m of each other are grouped; the three largest groups are outlined and labeled with their share of minor-flood land. The website map uses the 30 m reach layer, so these shares are approximate.
 
 ## Limitations
 
@@ -72,11 +97,12 @@ Acadia is measured at one tide gauge, so it has no pixel grid and is not part of
 - The study measures frequency, not intensity or duration, and hazard conditions, not actual events or damage.
 - Zion's extremes are rare (about one day a year), which limits what any trend test can detect.
 - The bathtub method ignores barriers and water flow, so flood reach is an upper estimate, and one gauge represents the whole Acadia coast.
+- Acadia's days under water assume that every day the gauge passes a level reaches all land below it, which overstates how often sheltered land floods.
 - The study detects change over time; it does not attribute that change to a cause.
 
 ## AI use
 
-An AI assistant (Claude) helped draft and debug code and discuss methods. All results were checked and interpreted by the author.
+An AI assistant (Claude) helped draft and debug the analysis and website code and discuss methods. All results were checked and interpreted by the author.
 
 ## References
 

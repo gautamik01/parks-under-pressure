@@ -610,9 +610,10 @@ def _keymap_png(code, hot):
     hot = gpd.GeoSeries([hot], crs="EPSG:4326").to_crs("EPSG:5070")
     fig = Figure(figsize=(2.2, 1.25), dpi=220)
     ax = fig.add_axes([0, 0, 1, 1])
+    park.plot(ax=ax, color="#f0f0ed", linewidth=0)                       # very light grey fill inside the park
     hot.plot(ax=ax, color=RISE, alpha=0.35, linewidth=0)
     hot.boundary.plot(ax=ax, color=RISE, linewidth=0.5, alpha=0.8)
-    park.boundary.plot(ax=ax, color="#9a9a95", linewidth=0.35)          # subtle grey outline
+    park.boundary.plot(ax=ax, color="#1a1a1a", linewidth=0.35)          # near-black outline, same fine weight
     x0, y0, x1, y1 = park.total_bounds
     pad = 0.04 * max(x1 - x0, y1 - y0)
     ax.set_xlim(x0 - pad, x1 + pad); ax.set_ylim(y0 - pad, y1 + pad)

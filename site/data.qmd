@@ -12,6 +12,7 @@ title: "Data"
 | High tide flood days, 1981-2025 | [NOAA CO-OPS, Bar Harbor station 8413320](https://tidesandcurrents.noaa.gov/stationhome.html?id=8413320) | [Derived Product API](https://api.tidesandcurrents.noaa.gov/dpapi/prod/) |
 | Flood thresholds and tidal datums | NOAA CO-OPS | [Metadata API](https://api.tidesandcurrents.noaa.gov/mdapi/prod/) |
 | Tidal to land elevation conversion | [NOAA VDatum](https://vdatum.noaa.gov/) | VDatum API |
+| Peaks, lakes, rivers, viewpoints | [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors | [OSMnx](https://osmnx.readthedocs.io/) (Overpass API) |
 | State boundaries (1:20 million, 2023) | [US Census Bureau cartographic boundary files](https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html) | Direct download |
 | Basemap | [CARTO Positron](https://carto.com/basemaps), © OpenStreetMap contributors | CARTO basemap API |
 
@@ -22,9 +23,12 @@ Daily climate and elevation were processed on [Google Earth Engine](https://eart
 - **Boundaries:** simplified at 0.001° (~100 m) from 439,548 to 5,103 vertices for the climate analysis; ~5 m (4,449 vertices) for Acadia's coastal analysis.
 - **Park pixels:** pixels partly inside a boundary are included. Grand Canyon 405, Zion 52, Yosemite 218, Great Smoky Mountains 173.
 - **Completeness:** all 184 Yosemite fire-season days are present in each year checked (2012-2015).
+- **Landmarks:** OpenStreetMap features with a name, clipped to each park plus about 2 km. Peak elevations are stored as text in OpenStreetMap and were converted to numbers; peaks without one are shown without an elevation.
 - **Acadia gauge:** 1995 and 1998-2001 are excluded (more than 10% of days missing). 20 of 25 normal-period years remain; 2006-2025 is complete.
 
 ## Files
+
+All files are in the `data/` folder. `{PARK}` stands for the park code: GRCA (Grand Canyon), ZION, YOSE (Yosemite), GRSM (Great Smoky Mountains), ACAD (Acadia).
 
 | File | Contents |
 |---|---|
@@ -33,8 +37,11 @@ Daily climate and elevation were processed on [Google Earth Engine](https://eart
 | `{PARK}_baseline_counts.tif` | Extreme days per year, 1981-2005 |
 | `{PARK}_normal.tif` | Average extreme days per year, 1981-2005 |
 | `{PARK}_elevation.tif` | Mean elevation per pixel (m) |
+| `{PARK}_dem250.tif` | 3DEP elevation resampled to 250 m, for contours and the section |
 | `{PARK}_results.nc` | All analysis layers per park |
+| `ACAD_flood_days.csv` | NOAA minor, moderate and major flood days per year, as downloaded |
 | `ACAD_flood_days_clean.csv` | Minor flood days per year, unreliable years blanked |
 | `ACAD_flood_levels_navd88.csv` | Flood levels on NAVD88 |
 | `ACAD_flood_reach.tif` / `.csv` | Land reached by each flood level |
 | `x_normal_by_window.csv`, `trends.csv`, `hotspot_share.csv`, `type_profiles.csv`, `pixel_types.csv`, `yearly_days.csv`, `yearly_x_normal.csv` | Summary tables for the site and dashboard |
+| `web/pixels.geojson`, `web/parks.geojson`, `web/acadia_flood_reach.geojson`, `web/landmarks_{PARK}.geojson`, `web/states.geojson` | Map layers for the website |
