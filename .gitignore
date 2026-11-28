@@ -20,3 +20,4 @@ Thumbs.db
 desktop.ini
 /.quarto/
 **/*.quarto_ipynb
+notebooks/cache/
