@@ -1,4 +1,20 @@
-.ipynb_checkpoints/
+# --- Keys and credentials: never commit ---
+carto_key.txt
+.env
+*.pem
+*credentials*.json
+*service-account*.json
+*private-key*.json
 
-/.quarto/
-**/*.quarto_ipynb
+# --- Made automatically by Jupyter, Python and Quarto (rebuilt on render) ---
+.ipynb_checkpoints/
+__pycache__/
+.quarto/
+*.quarto_ipynb
+
+# --- Scratch and system files ---
+for_claude.zip
+*.zip
+Thumbs.db
+.DS_Store
+desktop.ini

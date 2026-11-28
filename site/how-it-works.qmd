@@ -1,0 +1,4 @@
+---
+title: "How it works"
+subtitle: "The method, one idea at a time"
+---

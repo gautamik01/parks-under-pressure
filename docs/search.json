@@ -1,45 +1,31 @@
 [
   {
-    "objectID": "site/zion.html",
-    "href": "site/zion.html",
-    "title": "Zion: Extreme Monsoon Rain",
+    "objectID": "site/explore.html",
+    "href": "site/explore.html",
+    "title": "Explore",
     "section": "",
-    "text": "Hazard: July-September wet days heavier than the local 1981-2005 95th percentile, the rainfall that triggers flash floods. Normal: 1.1 days a year.\n\n\n\n2006-10\n2011-15\n2016-20\n2021-25\n\n\n\n\n0.64×\n3.00×\n1.68×\n1.45×\n\n\n\n\nNo pixel shows a significant trend since 1981.\nRecent windows sit above normal, peaking at 3.0× in 2011-15, but with about one extreme day a year as normal, most years record zero or one and change is hard to separate from chance.\n90.4% of the park shows no clear change; 9.6% is at least twice normal without a significant trend.\nAt 4 km, the 52 climate pixels cannot resolve the slot canyons where flash floods happen. Zion’s result is a limit of the data as much as a finding."
-  },
-  {
-    "objectID": "site/smokies.html",
-    "href": "site/smokies.html",
-    "title": "Great Smoky Mountains: Extreme Rain",
-    "section": "",
-    "text": "Hazard: wet days, all year, heavier than the local 1981-2005 95th percentile. Normal: 7.9 days a year.\n\n\n\n2006-10\n2011-15\n2016-20\n2021-25\n\n\n\n\n1.00×\n1.29×\n1.41×\n1.16×\n\n\n\n\nExtreme rain days rose by 1.1 per decade since 1981, significant across 57.2% of the park.\nNo part of the park is yet twice normal; 57.2% is worsening and 42.8% shows no clear change.\nThe fastest rise is along the low edges (around 531 m): 1.4× normal and 1.6 more days per decade. The high interior (around 1,263 m) is near normal at 0.9×."
-  },
-  {
-    "objectID": "site/grand-canyon.html",
-    "href": "site/grand-canyon.html",
-    "title": "Grand Canyon: Extreme Heat",
-    "section": "",
-    "text": "Hazard: summer days (Jun-Aug) hotter than the local 1981-2005 95th percentile, which ranges from 82.0°F on the rim to 114.7°F in the western canyon. Normal: 4.6 days a year.\n\n\n\n2006-10\n2011-15\n2016-20\n2021-25\n\n\n\n\n1.08×\n0.88×\n1.92×\n2.27×\n\n\n\n\nExtreme heat days rose by 1.4 per decade since 1981, significant across 94.8% of the park.\nThe only park where the rise is still statistically detectable within 2006-2025: 3.1 days per decade across 17.0% of the park.\n77.5% of the park is severe and worsening: at least twice normal now, with a significant rise.\nThe highest-pressure type sits near 2,000 m: 2.7× normal and 1.9 more days per decade, covering 22% of the park."
+    "text": "Coming soon."
   },
   {
     "objectID": "site/data.html",
     "href": "site/data.html",
     "title": "Data",
     "section": "",
-    "text": "Data\nProvider\nAccess\n\n\n\n\nPark boundaries\nNational Park Service, Land Resources Division\nArcGIS REST API\n\n\nDaily max temperature, precipitation, Energy Release Component, 1981-2025\ngridMET (Abatzoglou, 2013), ~4 km\nGoogle Earth Engine, IDAHO_EPSCOR/GRIDMET\n\n\nElevation, 10 m\nUSGS 3D Elevation Program\nGoogle Earth Engine, USGS/3DEP/10m\n\n\nHigh tide flood days, Bar Harbor (8413320), 1981-2025\nNOAA CO-OPS\nDerived Product API\n\n\nFlood thresholds and tidal datums, Bar Harbor\nNOAA CO-OPS\nMetadata API\n\n\nTidal to land elevation conversion\nNOAA VDatum\nVDatum API\n\n\n\nAll daily climate processing ran on Google Earth Engine; only per-pixel summaries were downloaded."
+    "text": "Data\nProvider\nAccessed through\n\n\n\n\nPark boundaries\nNational Park Service, Land Resources Division\nArcGIS REST API\n\n\nDaily max temperature, precipitation, Energy Release Component, 1981-2025\ngridMET (Abatzoglou, 2013), ~4 km\nGoogle Earth Engine\n\n\nElevation, 10 m\nUSGS 3D Elevation Program\nGoogle Earth Engine\n\n\nHigh tide flood days, 1981-2025\nNOAA CO-OPS, Bar Harbor station 8413320\nDerived Product API\n\n\nFlood thresholds and tidal datums\nNOAA CO-OPS\nMetadata API\n\n\nTidal to land elevation conversion\nNOAA VDatum\nVDatum API\n\n\nState boundaries (1:20 million, 2023)\nUS Census Bureau cartographic boundary files\nDirect download\n\n\nBasemap\nCARTO Positron, © OpenStreetMap contributors\nCARTO basemap API\n\n\n\nDaily climate and elevation were processed on Google Earth Engine; only per-pixel summaries were downloaded."
   },
   {
     "objectID": "site/data.html#sources",
     "href": "site/data.html#sources",
     "title": "Data",
     "section": "",
-    "text": "Data\nProvider\nAccess\n\n\n\n\nPark boundaries\nNational Park Service, Land Resources Division\nArcGIS REST API\n\n\nDaily max temperature, precipitation, Energy Release Component, 1981-2025\ngridMET (Abatzoglou, 2013), ~4 km\nGoogle Earth Engine, IDAHO_EPSCOR/GRIDMET\n\n\nElevation, 10 m\nUSGS 3D Elevation Program\nGoogle Earth Engine, USGS/3DEP/10m\n\n\nHigh tide flood days, Bar Harbor (8413320), 1981-2025\nNOAA CO-OPS\nDerived Product API\n\n\nFlood thresholds and tidal datums, Bar Harbor\nNOAA CO-OPS\nMetadata API\n\n\nTidal to land elevation conversion\nNOAA VDatum\nVDatum API\n\n\n\nAll daily climate processing ran on Google Earth Engine; only per-pixel summaries were downloaded."
+    "text": "Data\nProvider\nAccessed through\n\n\n\n\nPark boundaries\nNational Park Service, Land Resources Division\nArcGIS REST API\n\n\nDaily max temperature, precipitation, Energy Release Component, 1981-2025\ngridMET (Abatzoglou, 2013), ~4 km\nGoogle Earth Engine\n\n\nElevation, 10 m\nUSGS 3D Elevation Program\nGoogle Earth Engine\n\n\nHigh tide flood days, 1981-2025\nNOAA CO-OPS, Bar Harbor station 8413320\nDerived Product API\n\n\nFlood thresholds and tidal datums\nNOAA CO-OPS\nMetadata API\n\n\nTidal to land elevation conversion\nNOAA VDatum\nVDatum API\n\n\nState boundaries (1:20 million, 2023)\nUS Census Bureau cartographic boundary files\nDirect download\n\n\nBasemap\nCARTO Positron, © OpenStreetMap contributors\nCARTO basemap API\n\n\n\nDaily climate and elevation were processed on Google Earth Engine; only per-pixel summaries were downloaded."
   },
   {
     "objectID": "site/data.html#data-quality",
     "href": "site/data.html#data-quality",
     "title": "Data",
     "section": "Data quality",
-    "text": "Data quality\n\nBoundaries: simplified at 0.001° (~100 m) from 439,548 to 5,103 vertices for the climate analysis. Acadia’s coastal analysis used a ~5 m simplification (4,449 vertices).\nPark pixels: pixels partly inside a boundary are included. Grand Canyon 405, Zion 52, Yosemite 218, Great Smoky Mountains 173.\nCompleteness: all 184 Yosemite fire-season days are present in each year checked (2012-2015).\nAcadia gauge: 1995 and 1998-2001 are excluded (more than 10% missing). 20 of 25 normal-period years remain; 2006-2025 is complete."
+    "text": "Data quality\n\nBoundaries: simplified at 0.001° (~100 m) from 439,548 to 5,103 vertices for the climate analysis; ~5 m (4,449 vertices) for Acadia’s coastal analysis.\nPark pixels: pixels partly inside a boundary are included. Grand Canyon 405, Zion 52, Yosemite 218, Great Smoky Mountains 173.\nCompleteness: all 184 Yosemite fire-season days are present in each year checked (2012-2015).\nAcadia gauge: 1995 and 1998-2001 are excluded (more than 10% of days missing). 20 of 25 normal-period years remain; 2006-2025 is complete."
   },
   {
     "objectID": "site/data.html#files",
@@ -47,27 +33,6 @@
     "title": "Data",
     "section": "Files",
     "text": "Files\n\n\n\n\n\n\n\nFile\nContents\n\n\n\n\npark_boundaries.geojson\nFive park boundaries\n\n\n{PARK}_extremes.tif\nThreshold + extreme days per year, 2006-2025\n\n\n{PARK}_baseline_counts.tif\nExtreme days per year, 1981-2005\n\n\n{PARK}_normal.tif\nAverage extreme days per year, 1981-2005\n\n\n{PARK}_elevation.tif\nMean elevation per pixel (m)\n\n\n{PARK}_results.nc\nAll analysis layers per park\n\n\nACAD_flood_days_clean.csv\nMinor flood days per year, unreliable years blanked\n\n\nACAD_flood_levels_navd88.csv\nFlood levels on NAVD88\n\n\nACAD_flood_reach.tif / .csv\nLand reached by each flood level\n\n\nx_normal_by_window.csv, trends.csv, hotspot_share.csv, type_profiles.csv, pixel_types.csv, yearly_days.csv, yearly_x_normal.csv\nSummary tables for the site and dashboard"
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Parks Under Pressure",
-    "section": "",
-    "text": "The US hero map will go here."
-  },
-  {
-    "objectID": "site/acadia.html",
-    "href": "site/acadia.html",
-    "title": "Acadia: Coastal Flooding",
-    "section": "",
-    "text": "Hazard: days when water at Bar Harbor rose above NOAA’s minor flood threshold. Normal: 3.1 days a year.\n\n\n\n2006-10\n2011-15\n2016-20\n2021-25\n\n\n\n\n2.39×\n2.90×\n4.06×\n3.81×\n\n\n\n\nMinor flood days rose by 2.2 per decade since 1981 (p &lt; 0.0001, 40 usable years).\n2021-25 averaged 11.8 flood days a year, 3.8× normal, with a peak of 25 days in 2024.\nWithin 2006-2025 alone, the rise is 2.5 days per decade but not yet significant (p = 0.109).\nMinor floods reach 105.6 ha of normally dry land, 0.73% of the park. Moderate floods reach 145.0 ha (1.01%) and major floods 206.4 ha (1.43%).\nSmall in area, growing in frequency: Acadia’s hazard concentrates in a thin shoreline strip."
-  },
-  {
-    "objectID": "site/explore.html",
-    "href": "site/explore.html",
-    "title": "Explore",
-    "section": "",
-    "text": "Coming soon."
   },
   {
     "objectID": "site/methods.html",
@@ -131,12 +96,5 @@
     "title": "Methods",
     "section": "References",
     "text": "References\n\nAbatzoglou, J. T. (2013). Development of gridded surface meteorological data for ecological applications and modelling. International Journal of Climatology, 33(1), 121-131.\nBenjamini, Y., & Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. Journal of the Royal Statistical Society: Series B, 57(1), 289-300.\nKendall, M. G. (1975). Rank Correlation Methods (4th ed.). Griffin.\nMann, H. B. (1945). Nonparametric tests against trend. Econometrica, 13(3), 245-259.\nSen, P. K. (1968). Estimates of the regression coefficient based on Kendall’s tau. Journal of the American Statistical Association, 63(324), 1379-1389.\nZhang, X., et al. (2011). Indices for monitoring changes in extremes based on daily temperature and precipitation data. WIREs Climate Change, 2(6), 851-870."
-  },
-  {
-    "objectID": "site/yosemite.html",
-    "href": "site/yosemite.html",
-    "title": "Yosemite: Fire Danger",
-    "section": "",
-    "text": "Hazard: May-October days with fire danger (Energy Release Component) above the local 1981-2005 95th percentile. Normal: 9.2 days a year.\n\n\n\n2006-10\n2011-15\n2016-20\n2021-25\n\n\n\n\n4.89×\n1.86×\n4.65×\n4.12×\n\n\n\n\nHigh fire-danger days rose by 8.0 per decade since 1981, significant across 100% of the park.\n99.1% of the park is severe and worsening.\nYear to year, the count follows wet and dry years: a park average of 0.5 days in 2011, 4.6 in 2017 and 79.5 in 2020.\nPressure is highest in the lower western foothills (around 1,641 m): 5.7× normal and 11.8 more days per decade. The high country (around 2,944 m) rises slowest at 3.2× and 6.5 days per decade.\nWithin 2006-2025 alone, the rise is not still climbing: fire danger stepped up and has stayed high."
   }
 ]

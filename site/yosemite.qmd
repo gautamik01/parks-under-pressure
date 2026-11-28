@@ -1,15 +1,21 @@
 ---
-title: "Yosemite: Fire Danger"
+pagetitle: "Yosemite · Parks Under Climate Pressure"
+page-layout: custom
+toc: false
+jupyter: python3
+execute:
+  echo: false
+  warning: false
 ---
 
-**Hazard:** May-October days with fire danger (Energy Release Component) above the local 1981-2005 95th percentile. Normal: 9.2 days a year.
+```{python}
+from park_figures import park_page
 
-| 2006-10 | 2011-15 | 2016-20 | 2021-25 |
-|---|---|---|---|
-| 4.89× | 1.86× | 4.65× | 4.12× |
-
-- High fire-danger days rose by **8.0 per decade since 1981**, significant across **100%** of the park.
-- **99.1%** of the park is severe and worsening.
-- Year to year, the count follows wet and dry years: a park average of 0.5 days in 2011, 4.6 in 2017 and 79.5 in 2020.
-- Pressure is highest in the lower western foothills (around 1,641 m): 5.7× normal and 11.8 more days per decade. The high country (around 2,944 m) rises slowest at 3.2× and 6.5 days per decade.
-- Within 2006-2025 alone, the rise is not still climbing: fire danger stepped up and has stayed high.
+park_page("YOSE", story=[
+    "High fire-danger days rose by <b>8.0 per decade since 1981</b>, significant across 100% of the park.",
+    "<b>99.1%</b> of the park is severe and worsening: at least twice normal now, with a significant rise.",
+    "The count follows wet and dry years: a park average of 0.5 days in 2011, 4.6 in 2017 and 79.5 in 2020.",
+    "Pressure is highest in the lower western foothills (around 1,640 m): 5.7× normal and 11.8 more days per decade. The high country rises slowest.",
+    "Within 2006-2025 alone, the rise is not still climbing: fire danger stepped up and has stayed high.",
+])
+```

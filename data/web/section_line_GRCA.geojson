@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "section_line_GRCA",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "park": "GRCA" }, "geometry": { "type": "LineString", "coordinates": [ [ -113.937202367856969, 36.145738911726426 ], [ -112.145540381454396, 36.354071700843008 ] ] } }
+]
+}

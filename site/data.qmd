@@ -4,23 +4,25 @@ title: "Data"
 
 ## Sources
 
-| Data | Provider | Access |
+| Data | Provider | Accessed through |
 |---|---|---|
-| Park boundaries | National Park Service, Land Resources Division | ArcGIS REST API |
-| Daily max temperature, precipitation, Energy Release Component, 1981-2025 | gridMET (Abatzoglou, 2013), ~4 km | Google Earth Engine, `IDAHO_EPSCOR/GRIDMET` |
-| Elevation, 10 m | USGS 3D Elevation Program | Google Earth Engine, `USGS/3DEP/10m` |
-| High tide flood days, Bar Harbor (8413320), 1981-2025 | NOAA CO-OPS | Derived Product API |
-| Flood thresholds and tidal datums, Bar Harbor | NOAA CO-OPS | Metadata API |
-| Tidal to land elevation conversion | NOAA VDatum | VDatum API |
+| Park boundaries | [National Park Service, Land Resources Division](https://services1.arcgis.com/fBc8EJBxQRMcHlei/arcgis/rest/services/NPS_Land_Resources_Division_Boundary_and_Tract_Data_Service/FeatureServer) | ArcGIS REST API |
+| Daily max temperature, precipitation, Energy Release Component, 1981-2025 | [gridMET](https://www.climatologylab.org/gridmet.html) (Abatzoglou, 2013), ~4 km | [Google Earth Engine](https://developers.google.com/earth-engine/datasets/catalog/IDAHO_EPSCOR_GRIDMET) |
+| Elevation, 10 m | [USGS 3D Elevation Program](https://www.usgs.gov/3d-elevation-program) | [Google Earth Engine](https://developers.google.com/earth-engine/datasets/catalog/USGS_3DEP_10m) |
+| High tide flood days, 1981-2025 | [NOAA CO-OPS, Bar Harbor station 8413320](https://tidesandcurrents.noaa.gov/stationhome.html?id=8413320) | [Derived Product API](https://api.tidesandcurrents.noaa.gov/dpapi/prod/) |
+| Flood thresholds and tidal datums | NOAA CO-OPS | [Metadata API](https://api.tidesandcurrents.noaa.gov/mdapi/prod/) |
+| Tidal to land elevation conversion | [NOAA VDatum](https://vdatum.noaa.gov/) | VDatum API |
+| State boundaries (1:20 million, 2023) | [US Census Bureau cartographic boundary files](https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html) | Direct download |
+| Basemap | [CARTO Positron](https://carto.com/basemaps), © OpenStreetMap contributors | CARTO basemap API |
 
-All daily climate processing ran on Google Earth Engine; only per-pixel summaries were downloaded.
+Daily climate and elevation were processed on [Google Earth Engine](https://earthengine.google.com/); only per-pixel summaries were downloaded.
 
 ## Data quality
 
-- **Boundaries:** simplified at 0.001° (~100 m) from 439,548 to 5,103 vertices for the climate analysis. Acadia's coastal analysis used a ~5 m simplification (4,449 vertices).
+- **Boundaries:** simplified at 0.001° (~100 m) from 439,548 to 5,103 vertices for the climate analysis; ~5 m (4,449 vertices) for Acadia's coastal analysis.
 - **Park pixels:** pixels partly inside a boundary are included. Grand Canyon 405, Zion 52, Yosemite 218, Great Smoky Mountains 173.
 - **Completeness:** all 184 Yosemite fire-season days are present in each year checked (2012-2015).
-- **Acadia gauge:** 1995 and 1998-2001 are excluded (more than 10% missing). 20 of 25 normal-period years remain; 2006-2025 is complete.
+- **Acadia gauge:** 1995 and 1998-2001 are excluded (more than 10% of days missing). 20 of 25 normal-period years remain; 2006-2025 is complete.
 
 ## Files
 

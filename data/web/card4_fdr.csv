@@ -1,0 +1,5 @@
+park,pixels,expected by chance (5%),significant before FDR,significant after FDR
+Grand Canyon,405,20,385,384
+Zion,52,3,0,0
+Yosemite,218,11,218,218
+Great Smoky Mountains,173,9,112,99

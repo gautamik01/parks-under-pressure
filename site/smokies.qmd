@@ -1,13 +1,20 @@
 ---
-title: "Great Smoky Mountains: Extreme Rain"
+pagetitle: "Great Smoky Mountains · Parks Under Climate Pressure"
+page-layout: custom
+toc: false
+jupyter: python3
+execute:
+  echo: false
+  warning: false
 ---
 
-**Hazard:** wet days, all year, heavier than the local 1981-2005 95th percentile. Normal: 7.9 days a year.
+```{python}
+from park_figures import park_page
 
-| 2006-10 | 2011-15 | 2016-20 | 2021-25 |
-|---|---|---|---|
-| 1.00× | 1.29× | 1.41× | 1.16× |
-
-- Extreme rain days rose by **1.1 per decade since 1981**, significant across **57.2%** of the park.
-- No part of the park is yet twice normal; 57.2% is worsening and 42.8% shows no clear change.
-- The fastest rise is along the low edges (around 531 m): 1.4× normal and 1.6 more days per decade. The high interior (around 1,263 m) is near normal at 0.9×.
+park_page("GRSM", story=[
+    "Extreme rain days rose by <b>1.1 per decade since 1981</b>, significant across 57.2% of the park.",
+    "No part of the park is yet twice normal; 57.2% is worsening and 42.8% shows no clear change.",
+    "The fastest rise is along the low edges (around 530 m): 1.6 more days per decade. The high interior stays near normal.",
+    "The correction for multiple tests removed 13 of 112 borderline cells here, the clearest case of it at work in this study.",
+])
+```

@@ -1,14 +1,20 @@
 ---
-title: "Zion: Extreme Monsoon Rain"
+pagetitle: "Zion · Parks Under Climate Pressure"
+page-layout: custom
+toc: false
+jupyter: python3
+execute:
+  echo: false
+  warning: false
 ---
 
-**Hazard:** July-September wet days heavier than the local 1981-2005 95th percentile, the rainfall that triggers flash floods. Normal: 1.1 days a year.
+```{python}
+from park_figures import park_page
 
-| 2006-10 | 2011-15 | 2016-20 | 2021-25 |
-|---|---|---|---|
-| 0.64× | 3.00× | 1.68× | 1.45× |
-
-- No pixel shows a significant trend since 1981.
-- Recent windows sit above normal, peaking at 3.0× in 2011-15, but with about one extreme day a year as normal, most years record zero or one and change is hard to separate from chance.
-- **90.4%** of the park shows no clear change; 9.6% is at least twice normal without a significant trend.
-- At 4 km, the 52 climate pixels cannot resolve the slot canyons where flash floods happen. Zion's result is a limit of the data as much as a finding.
+park_page("ZION", story=[
+    "No cell shows a significant trend since 1981.",
+    "Recent windows run above normal, peaking at 3.0× in 2011-15, but with about one extreme day a year as normal, most years record zero or one, and change is hard to separate from chance.",
+    "<b>90.4%</b> of the park shows no clear change; 9.6% is at least twice normal without a significant trend.",
+    "At 4 km, the 52 climate cells cannot resolve the slot canyons where flash floods happen. Zion's result is a limit of the data as much as a finding.",
+])
+```

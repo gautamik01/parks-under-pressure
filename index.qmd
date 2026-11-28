@@ -1,6 +1,221 @@
 ---
-title: "Parks Under Pressure"
-subtitle: "How Climate Extremes have changed in five US national parks from 2005-2025"
+pagetitle: "Parks Under Climate Pressure"
+page-layout: custom
+toc: false
+jupyter: python3
+execute:
+  echo: false
+  warning: false
 ---
 
-The US hero map will go here.
+```{=html}
+<style>
+  #quarto-header, #title-block-header, .nav-footer { display: none !important; }
+  html, body { margin: 0; overflow: hidden; }
+  #hero { position: fixed; inset: 0; width: 100vw; height: 100vh; border: 0; z-index: 10; }
+</style>
+```
+
+```{python}
+import json
+import folium
+import geopandas as gpd
+from pathlib import Path
+from branca.element import MacroElement, Element
+from jinja2 import Template
+from IPython.display import HTML
+
+CARTO_KEY = Path("carto_key.txt").read_text().strip()
+
+# --- Design system: one ink, two hazard accents ---
+INK = "#111111"
+HEAT, WATER = "#E4572E", "#0E8FA3"                   # heat/fire = vermilion, water = deep cyan
+ACCENTS = {"GRCA": HEAT, "YOSE": HEAT, "ZION": WATER, "GRSM": WATER, "ACAD": WATER}
+
+STATES  = {"GRCA": "AZ", "ZION": "UT", "YOSE": "CA", "GRSM": "TN/NC", "ACAD": "ME"}
+HAZ_DAYS = {"YOSE": "high fire-danger days", "ZION": "extreme rain days", "GRCA": "extreme heat days",
+            "GRSM": "extreme rain days", "ACAD": "flood days"}       # words for the hover bubble
+NUM_OFFSET = {"YOSE": (-46, -34), "ZION": (26, -38), "GRCA": (26, 14), "GRSM": (26, -34), "ACAD": (26, -34)}  # px from dot
+
+parks = gpd.read_file("data/web/parks.geojson").sort_values("lon").reset_index(drop=True)
+parks["num"] = [f"{i:02d}" for i in range(1, len(parks) + 1)]          # 01-05, west → east
+states = gpd.read_file("data/web/states.geojson")
+
+# --- Base map: CARTO Positron without labels ---
+m = folium.Map(location=[39, -97], zoom_start=4, tiles=None, zoom_control=False,
+               width="100%", height="100%")
+folium.TileLayer(
+    tiles=f"https://basemaps.cartocdn.com/rastertiles/light_nolabels/{{z}}/{{x}}/{{y}}.png?key={CARTO_KEY}",
+    attr='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> '
+         '&copy; <a href="https://carto.com/attributions">CARTO</a>',
+    max_zoom=20,
+).add_to(m)
+m.get_root().header.add_child(Element(
+    '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700'
+    '&display=swap" rel="stylesheet">'))
+
+# --- Layers, bottom to top: state lines, park outlines, markers ---
+folium.GeoJson(states, interactive=False,
+    style_function=lambda f: {"color": "#9a9a9a", "weight": 0.6, "opacity": 0.5, "fill": False}).add_to(m)
+
+outline_layer = folium.GeoJson(parks,
+    style_function=lambda f: {"color": INK, "weight": 1, "fillColor": INK, "fillOpacity": 0.04},
+    highlight_function=lambda f: {"color": ACCENTS[f["properties"]["UNIT_CODE"]], "weight": 2,
+                                  "fillColor": ACCENTS[f["properties"]["UNIT_CODE"]], "fillOpacity": 0.08},
+).add_to(m)
+
+markers = folium.FeatureGroup(name="markers").add_to(m)
+rings, cores = {}, {}
+for k, p in enumerate(parks.itertuples()):
+    a = ACCENTS[p.UNIT_CODE]
+    folium.Marker([p.lat, p.lon], interactive=False, icon=folium.DivIcon(icon_size=(0, 0),     # the pulse
+        html=f"<div class='pulse' style='--c:{a}; animation-delay:{k * 0.45:.2f}s'></div>")).add_to(markers)
+    ring = folium.CircleMarker([p.lat, p.lon], radius=22, color=a, weight=1.5, dash_array="2 3",
+                               fill=True, fill_color=a, fill_opacity=0.12).add_to(markers)
+    core = folium.CircleMarker([p.lat, p.lon], radius=5, color=a, weight=0,
+                               fill=True, fill_color=a, fill_opacity=1, interactive=False).add_to(markers)
+    dx, dy = NUM_OFFSET[p.UNIT_CODE]
+    folium.Marker([p.lat, p.lon], interactive=False, icon=folium.DivIcon(icon_size=(0, 0),
+        html=f"<div class='num' style='transform: translate({dx}px, {dy}px)'>{p.num}</div>")).add_to(markers)
+    rings[p.UNIT_CODE], cores[p.UNIT_CODE] = ring.get_name(), core.get_name()
+
+# --- What each park's hover bubble says, and where it leads ---
+info = {p.UNIT_CODE: dict(lat=p.lat, lon=p.lon, page=p.page, acc=ACCENTS[p.UNIT_CODE],
+                          name=p.park_name, xn=f"{p.x_normal_now:.1f}×", haz=HAZ_DAYS[p.UNIT_CODE])
+        for p in parks.itertuples()}
+
+# --- Panel: title, intro, page buttons, one row per park (each row opens its study) ---
+rows = "".join(f"""
+  <li id="row-{p.UNIT_CODE}" style="--acc:{ACCENTS[p.UNIT_CODE]}" onclick="openPark('{p.UNIT_CODE}')"
+      onmouseenter="hl('{p.UNIT_CODE}', true)" onmouseleave="hl('{p.UNIT_CODE}', false)">
+    <span class="n">{p.num}</span>
+    <div><b>{p.park_name}, {STATES[p.UNIT_CODE]}</b><span class="hz">{p.hazard}</span></div>
+    <span class="go">→</span>
+  </li>""" for p in parks.itertuples())
+
+panel_css = """
+<style>
+  .leaflet-container { background: #f2f2f0; font-family: Inter, sans-serif; }
+  .num { font: 600 11px/1 Inter, sans-serif; color: #111; letter-spacing: .04em;
+         background: #fff; padding: 3px 5px; }
+  .pulse { position: absolute; width: 44px; height: 44px; left: -22px; top: -22px; border-radius: 50%;
+           border: 1.5px solid var(--c); box-sizing: border-box; pointer-events: none;
+           animation: pulse 2.6s ease-out infinite; }
+  @keyframes pulse { 0% { transform: scale(.55); opacity: .9; } 100% { transform: scale(1.9); opacity: 0; } }
+  #panel { position: absolute; top: 24px; left: 24px; bottom: 24px; width: 352px; z-index: 1000;
+           display: flex; flex-direction: column; box-sizing: border-box; padding: 34px 28px 22px;
+           background: #fff; color: #111; font-family: Inter, sans-serif; overflow-y: auto;
+           box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 14px 36px rgba(0,0,0,.08); }
+  #panel .eyebrow { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: #8a8a8a; }
+  #panel h1 { font-size: 36px; font-weight: 700; letter-spacing: -.03em; line-height: 1; margin: 12px 0 18px; }
+  #panel .lede { font-size: 13.5px; line-height: 1.6; color: #4a4a4a; margin: 0 0 20px; }
+  #panel .buttons { display: flex; gap: 6px; margin: 0 0 30px; }
+  #panel .btn { flex: 1 1 auto; text-align: center; background: #111; color: #fff; text-decoration: none;
+                font-size: 12px; font-weight: 500; padding: 8px 10px; border-radius: 6px;
+                white-space: nowrap; transition: background .15s; }
+  #panel .btn:hover { background: #3a3a3a; }
+  #list { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid #111; }
+  #list li { display: flex; gap: 18px; align-items: baseline; padding: 15px 0; cursor: pointer;
+             border-bottom: 1px solid #ececec; transition: padding .15s; }
+  #list li.hl { padding-left: 6px; }
+  #list li.hl b, #list li.hl .n, #list li.hl .go { color: var(--acc); }
+  #list .go { margin-left: auto; font-size: 15px; color: #c4c4c4; transition: transform .15s; }
+  #list li.hl .go { transform: translateX(-4px); }
+  #panel .n { font-size: 11px; font-weight: 600; color: #9a9a9a; letter-spacing: .04em;
+              font-variant-numeric: tabular-nums; }
+  #list b { display: block; font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+  #list .hz { display: block; font-size: 12.5px; color: var(--acc); margin-top: 3px; }   /* hazard in its own color */
+  #panel .foot { margin-top: auto; padding-top: 20px; font-size: 10.5px; line-height: 1.5; color: #9a9a9a; }
+  #panel .foot a { color: #9a9a9a; text-decoration: underline; text-underline-offset: 2px; }
+  #panel .foot a:hover { color: #111; }
+
+  /* Hover: corner marks around the park's circle, one line of text beside it */
+  #hov { position: absolute; inset: 0; z-index: 950; pointer-events: none; }
+  #hov svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  #hov .t { position: absolute; white-space: nowrap; font: 400 14px/1.25 Inter, sans-serif; color: #555;
+            text-shadow: 0 0 2px #fff, 0 0 4px #fff, 0 0 6px #fff, 0 0 8px #fff; }
+  #hov .t b { display: block; font-weight: 700; font-size: 17px; letter-spacing: -.01em; color: #111; margin-bottom: 3px; }
+  #hov .t i { font-style: normal; font-weight: 600; color: var(--acc); }
+</style>
+"""
+
+panel_html = f"""
+<div id="panel">
+  <div class="eyebrow">MUSA 5500 · Final project</div>
+  <h1>Parks Under<br>Climate Pressure</h1>
+  <p class="lede">Every park has its own normal. This project learns what normal looked like in five
+  national parks between 1981 and 2005, then counts how often each park's signature hazard now goes beyond it.</p>
+  <div class="buttons">
+    <a class="btn" href="site/how-it-works.html" target="_top">How it works</a>
+    <a class="btn" href="site/explore.html" target="_top">Explore</a>
+    <a class="btn" href="site/data.html" target="_top">Data</a>
+    <a class="btn" href="site/methods.html" target="_top">Methods</a>
+  </div>
+  <ul id="list">{rows}</ul>
+  <div class="foot">
+    Climate and elevation: gridMET and USGS 3DEP, processed on Google Earth Engine ·
+    Coastal flooding: NOAA · Boundaries: National Park Service, US Census ·
+    <a href="site/data.html" target="_top">All sources</a>
+  </div>
+</div>
+<div id="hov"></div>
+"""
+m.get_root().html.add_child(Element(panel_css + panel_html))
+
+# --- Interactions (JavaScript); __TOKENS__ are swapped for real layer names below ---
+js = """
+var INK = '__INK__', INFO = __INFO__, LABEL_DIR = __DIR__;
+var rings = __RINGS__, cores = __CORES__;
+var usBounds = [[24.5, -125], [49.5, -66.5]];
+L.control.zoom({position: 'topright'}).addTo(__M__);
+__M__.fitBounds(usBounds, {paddingTopLeft: [410, 30], paddingBottomRight: [30, 30]});
+
+var hov = document.getElementById('hov');
+function hl(code, on) {
+  rings[code].setStyle({fillOpacity: on ? 0.3 : 0.12, weight: on ? 2.5 : 1.5});
+  cores[code].setStyle({radius: on ? 6.5 : 5});
+  var row = document.getElementById('row-' + code);
+  if (row) row.classList.toggle('hl', on);
+  document.querySelectorAll('.num').forEach(function (n) { n.style.opacity = on ? 0.2 : 1; });
+  if (!on) { hov.innerHTML = ''; return; }
+  var d = INFO[code], c = __M__.latLngToContainerPoint([d.lat, d.lon]);   // corner marks around the circle
+  var r = 28, a = 8, x0 = c.x - r, y0 = c.y - r, x1 = c.x + r, y1 = c.y + r;
+  var path = 'M' + x0 + ' ' + (y0 + a) + 'V' + y0 + 'H' + (x0 + a) + 'M' + (x1 - a) + ' ' + y0 + 'H' + x1 + 'V' + (y0 + a) +
+             'M' + x1 + ' ' + (y1 - a) + 'V' + y1 + 'H' + (x1 - a) + 'M' + (x0 + a) + ' ' + y1 + 'H' + x0 + 'V' + (y1 - a);
+  var dir = LABEL_DIR[code], pos;                  // each label opens toward empty map, away from its neighbours
+  if (dir === 'n') pos = 'left:' + c.x + 'px; top:' + (y0 - 8) + 'px; transform: translate(-50%, -100%); text-align:center';
+  if (dir === 's') pos = 'left:' + c.x + 'px; top:' + (y1 + 8) + 'px; transform: translate(-50%, 0); text-align:center';
+  if (dir === 'w') pos = 'left:' + (x0 - 10) + 'px; top:' + c.y + 'px; transform: translate(-100%, -50%); text-align:right';
+  if (dir === 'e') pos = 'left:' + (x1 + 10) + 'px; top:' + c.y + 'px; transform: translate(0, -50%)';
+  hov.style.setProperty('--acc', d.acc);
+  hov.innerHTML = '<svg><path d="' + path + '" fill="none" stroke="#111" stroke-width="1.25"/></svg>' +
+    '<div class="t" style="' + pos + '"><b>' + d.name + ' →</b><span><i>' + d.xn + ' ' + d.haz + '</i> vs normal</span></div>';
+}
+function openPark(code) { window.top.location.href = INFO[code].page; }   // straight to the study
+
+Object.keys(rings).forEach(function (c) {
+  rings[c].on('mouseover', function () { hl(c, true); })
+          .on('mouseout',  function () { hl(c, false); })
+          .on('click',     function () { openPark(c); });
+});
+__OUT__.on('mouseover', function (e) { hl(e.layer.feature.properties.UNIT_CODE, true); });
+__OUT__.on('mouseout',  function (e) { hl(e.layer.feature.properties.UNIT_CODE, false); });
+__OUT__.on('click',     function (e) { openPark(e.layer.feature.properties.UNIT_CODE); });
+__M__.on('movestart zoomstart', function () { hov.innerHTML = ''; });
+"""
+LABEL_DIR = {"YOSE": "w", "ZION": "n", "GRCA": "s", "GRSM": "e", "ACAD": "s"}   # which side each hover label opens to
+tokens = {"__INK__": INK, "__INFO__": json.dumps(info), "__DIR__": json.dumps(LABEL_DIR),
+          "__RINGS__": "{" + ", ".join(f"{c}: {n}" for c, n in rings.items()) + "}",
+          "__CORES__": "{" + ", ".join(f"{c}: {n}" for c, n in cores.items()) + "}",
+          "__OUT__": outline_layer.get_name(), "__M__": m.get_name()}
+for token, value in tokens.items():
+    js = js.replace(token, value)
+
+class Interactions(MacroElement):
+    _template = Template("{% macro script(this, kwargs) %}" + js + "{% endmacro %}")
+
+m.add_child(Interactions())
+
+m.save("hero_map.html")
+HTML('<iframe id="hero" src="hero_map.html" title="Parks Under Climate Pressure map"></iframe>')
+```

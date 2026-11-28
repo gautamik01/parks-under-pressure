@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Great Smoky Mountains: Extreme Rain – Parks Under Pressure</title>
+<title>Great Smoky Mountains · Parks Under Climate Pressure – Parks Under Climate Pressure</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -29,7 +29,7 @@ ul.task-list li input[type="checkbox"] {
 </style>
 
 
-<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -73,11 +73,15 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
 
+<link rel="stylesheet" href="../styles.css">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -85,7 +89,7 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
-    <span class="navbar-title">Parks Under Pressure</span>
+    <span class="navbar-title">Parks Under Climate Pressure</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -94,37 +98,39 @@ ul.task-list li input[type="checkbox"] {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="../index.html"> 
-<span class="menu-text">Home</span></a>
-  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-parks" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Parks</span>
     </a>
     <ul class="dropdown-menu" aria-labelledby="nav-menu-parks">    
         <li>
-    <a class="dropdown-item" href="../site/grand-canyon.html">
- <span class="dropdown-text">Grand Canyon</span></a>
+    <a class="dropdown-item" href="../site/yosemite.html">
+ <span class="dropdown-text">01 Yosemite</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../site/zion.html">
- <span class="dropdown-text">Zion</span></a>
+ <span class="dropdown-text">02 Zion</span></a>
   </li>  
         <li>
-    <a class="dropdown-item" href="../site/yosemite.html">
- <span class="dropdown-text">Yosemite</span></a>
+    <a class="dropdown-item" href="../site/grand-canyon.html">
+ <span class="dropdown-text">03 Grand Canyon</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../site/smokies.html">
- <span class="dropdown-text">Great Smoky Mountains</span></a>
+ <span class="dropdown-text">04 Great Smoky Mountains</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../site/acadia.html">
- <span class="dropdown-text">Acadia</span></a>
+ <span class="dropdown-text">05 Acadia</span></a>
   </li>  
     </ul>
   </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../site/how-it-works.html"> 
+<span class="menu-text">How it works</span></a>
+  </li>  
   <li class="nav-item">
     <a class="nav-link" href="../site/explore.html"> 
 <span class="menu-text">Explore</span></a>
@@ -145,62 +151,29 @@ ul.task-list li input[type="checkbox"] {
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<div id="quarto-content" class="quarto-container page-layout-custom page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
-    </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Great Smoky Mountains: Extreme Rain</h1>
+
+
+
+<div id="207a7dee" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-display" data-execution_count="1">
+
+<style>
+  #quarto-header, #title-block-header, .nav-footer { display: none !important; }
+  html, body { margin: 0; overflow: hidden; }
+  #park { position: fixed; inset: 0; width: 100vw; height: 100vh; border: 0; z-index: 10; }
+</style>
+<iframe id="park" src="park_GRSM.html" title="Great Smoky Mountains"></iframe>
+</div>
 </div>
 
 
 
-<div class="quarto-title-meta">
 
-    
-  
-    
-  </div>
-  
-
-
-</header>
-
-
-<p><strong>Hazard:</strong> wet days, all year, heavier than the local 1981-2005 95th percentile. Normal: 7.9 days a year.</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>2006-10</th>
-<th>2011-15</th>
-<th>2016-20</th>
-<th>2021-25</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>1.00×</td>
-<td>1.29×</td>
-<td>1.41×</td>
-<td>1.16×</td>
-</tr>
-</tbody>
-</table>
-<ul>
-<li>Extreme rain days rose by <strong>1.1 per decade since 1981</strong>, significant across <strong>57.2%</strong> of the park.</li>
-<li>No part of the park is yet twice normal; 57.2% is worsening and 42.8% shows no clear change.</li>
-<li>The fastest rise is along the low edges (around 531 m): 1.4× normal and 1.6 more days per decade. The high interior (around 1,263 m) is near normal at 0.9×.</li>
-</ul>
-
-
-
-</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

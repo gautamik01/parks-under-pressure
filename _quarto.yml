@@ -4,25 +4,29 @@ project:
   render:
     - index.qmd
     - site/*.qmd
+  resources:
+    - hero_map.html
+    - site/park_*.html
 
 website:
-  title: "Parks Under Pressure"
+  title: "Parks Under Climate Pressure"
   navbar:
     left:
-      - href: index.qmd
-        text: Home
       - text: Parks
         menu:
-          - href: site/grand-canyon.qmd
-            text: Grand Canyon
-          - href: site/zion.qmd
-            text: Zion
           - href: site/yosemite.qmd
-            text: Yosemite
+            text: "01  Yosemite"
+          - href: site/zion.qmd
+            text: "02  Zion"
+          - href: site/grand-canyon.qmd
+            text: "03  Grand Canyon"
           - href: site/smokies.qmd
-            text: Great Smoky Mountains
+            text: "04  Great Smoky Mountains"
           - href: site/acadia.qmd
-            text: Acadia
+            text: "05  Acadia"
+    right:
+      - href: site/how-it-works.qmd
+        text: How it works
       - href: site/explore.qmd
         text: Explore
       - href: site/data.qmd
@@ -33,4 +37,9 @@ website:
 format:
   html:
     theme: cosmo
-    toc: true
+    css: styles.css
+    toc: false
+    page-layout: article
+
+execute:
+  daemon: false
