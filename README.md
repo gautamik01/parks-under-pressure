@@ -58,4 +58,4 @@ The full method is on the site's How it works and Methods pages.
 
 ## AI use
 
-Claude (Anthropic) helped write and debug code and draft site text. All data processing choices and results were checked against the project's own outputs.
+I used Claude (Anthropic) as a coding assistant for writing and debugging Python and for drafting site text. The research design, the choice of parks and hazards, the methodology research and the interpretation of results are my own.
