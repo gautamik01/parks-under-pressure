@@ -757,7 +757,7 @@ def park_page(code, story):
     else:
         rd = None
     counted = "Extreme days" if climate else "Flood days"
-    wins = "".join(f'<button data-w="{w}" onclick="setWin(\'{w}\')">{"Normal" if w == "1981-2005" else w}</button>'
+    wins = "".join(f'<button data-w="{w}" onclick="setWin(\'{w}\')">{"Baseline" if w == "1981-2005" else w}</button>'
                    for w in wins_d)
     steps = "".join(f'<div><i style="background:{col}"></i>{lab}</div>'
                     for col, lab in zip(PALETTE[acc], CLASS_LABELS))

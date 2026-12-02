@@ -84,9 +84,9 @@ STEPS = [
      "848 cells across four parks. Grand Canyon, shown here, has 405.", "all"),
     ("A · Define", "02", "Set a local normal", "95th percentile", "Each cell's own cutoff, from 1981-2005",
      "What counts as extreme here?",
-     "For each cell, rank all its days from the <b>normal period, 1981-2005</b>. The value where the <b>top 5%</b> begins "
+     "For each cell, rank all its days from the <b>baseline period, 1981-2005</b>. The value where the <b>top 5%</b> begins "
      "(the <b>95th percentile</b>) becomes that cell's <b>cutoff</b>. Any day above it, in any year, is an <b>extreme day</b>.",
-     "Rim cell: cutoff 82.0°F. 120 of its 2,300 normal-period summer days (5.2%) were above it.", "normal"),
+     "Rim cell: cutoff 82.0°F. 120 of its 2,300 baseline summer days (5.2%) were above it.", "normal"),
     ("B · Measure", "03", "Count", "Extreme days per year", "Extreme days counted every year",
      "How many extreme days each year?",
      "Count the days above the cutoff, <b>year by year, 1981-2025</b>. The 1981-2005 average is the cell's <b>normal</b>: "
@@ -257,8 +257,8 @@ var WINS = [[2006, '2006-10'], [2011, '2011-15'], [2016, '2016-20'], [2021, '202
 function winAvg(w0) { var s = 0; for (var y = w0; y <= w0 + 4; y++) s += D.counts[y - 1981]; return s / 5; }
 
 // ---------- The timeline under the diagram: which years does this step use? ----------
-var CAP = {all: 'All 45 years, 1981-2025', normal: 'Normal period only, 1981-2005', windows: 'Normal period vs each 5-year window',
-           last: 'Normal period vs 2021-25, plus the 45-year trend', acad: 'Bar Harbor tide gauge, 1981-2025'};
+var CAP = {all: 'All 45 years, 1981-2025', normal: 'Baseline period only, 1981-2005', windows: 'Baseline vs each 5-year window',
+           last: 'Baseline vs 2021-25, plus the 45-year trend', acad: 'Bar Harbor tide gauge, 1981-2025'};
 function timeline(mode, p) {
   if (mode === 'kit') return;
   var pd = document.querySelectorAll('.pd'), winOn = mode === 'windows' ? Math.min(3, Math.floor(seg(p, .1, .9) * 4)) : -1;
@@ -457,7 +457,7 @@ def steps():
       <svg id="svg" viewBox="0 0 960 350" preserveAspectRatio="xMidYMid meet"></svg>
       {kit}
       <div class="tl"><div class="cap" id="cap"></div><div class="bar">
-        <div class="pd n" style="flex:25">Normal period · 1981-2005</div><div class="pd w" style="flex:5">2006-10</div>
+        <div class="pd n" style="flex:25">Baseline period · 1981-2005</div><div class="pd w" style="flex:5">2006-10</div>
         <div class="pd w" style="flex:5">2011-15</div><div class="pd w" style="flex:5">2016-20</div><div class="pd w" style="flex:5">2021-25</div></div></div></div>
     <div class="nav"><button id="prev" onclick="show(cur - 1)">← Back</button><span class="hint">or use ← → keys</span>
       <button class="dark" id="next" onclick="next()"></button></div>
