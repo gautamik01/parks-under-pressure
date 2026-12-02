@@ -1,4 +1,4 @@
-"""How it works: the method as a recipe in three acts (Define, Measure, Test) plus Acadia's side branch.
+"""How it works: the method as a recipe in three acts (Define, Measure, Test) plus a side branch (Acadia, the toolkit).
 Left: the flowchart, which keeps a one-line summary of every step already seen.
 Right: Question / What we did / Result, then a diagram that plays once on arrival (replay with ↺),
 with a strip underneath showing which years the step uses. Nothing advances by itself.
@@ -126,6 +126,41 @@ STEPS = [
      "<b>minor flood level</b> each year and test the rise with <b>Kendall's tau</b> and <b>Theil-Sen</b> (the same ideas as steps 5-6). "
      "A <b>bathtub</b> model marks the land between high tide and each flood level.",
      "+2.2 flood days per decade (p < 0.0001). Minor-flood land: under water about 3 days a year in 1981-2005, about 12 in 2021-25.", "acad"),
+    ("Side branch", "10", "The toolkit", "requirements.txt", "23 Python packages, one install file",
+     "What was this built with?",
+     "Everything runs in <b>Python 3.11</b>. Three notebooks <b>collect</b> and <b>analyze</b> the data, the site's Python files draw "
+     "the <b>maps and charts</b>, and <b>Quarto</b> turns them into this website on <b>GitHub Pages</b>. "
+     "One line installs it all: <b>pip install -r requirements.txt</b>.",
+     "23 packages in requirements.txt. Each one is listed below with what it did and the functions it was used for.", "kit"),
+]
+
+# The toolkit: package, what it did, functions used (every package in requirements.txt appears once)
+TOOLKIT = [
+    ("Data collection", "#0E8FA3", [
+        ("earthengine-api", "gridMET climate and 3DEP elevation",
+         ["ee.Initialize", "ee.ImageCollection", "ee.Filter.calendarRange", "ee.Reducer.percentile", "reduceRegion"]),
+        ("geemap", "data in and out of Earth Engine", ["gdf_to_ee", "ee_export_image"]),
+        ("requests", "NOAA tide-gauge API", ["requests.get"]),
+        ("osmnx", "OpenStreetMap peaks, lakes, rivers", ["features_from_polygon"]),
+        ("geopandas", "park and state boundaries", ["read_file", "to_file", "to_crs"]),
+        ("rioxarray", "exported rasters", ["open_rasterio"]),
+    ]),
+    ("Analysis", "#E4572E", [
+        ("pandas", "tables of yearly counts", ["read_csv", "DataFrame", "groupby", "concat"]),
+        ("xarray", "cell-by-year grids", ["Dataset", "load_dataset", "concat", "where"]),
+        ("numpy", "arrays and math", ["array", "where", "interp"]),
+        ("pymannkendall", "Mann-Kendall test, Sen's slope", ["original_test"]),
+        ("scipy", "false discovery rate, Acadia trend", ["false_discovery_control", "kendalltau", "theilslopes"]),
+        ("scikit-learn", "highest-pressure zones", ["StandardScaler", "KMeans", "silhouette_score"]),
+    ]),
+    ("Maps and charts", "#1d1d1b", [
+        ("folium", "interactive park maps", ["Map", "TileLayer", "GeoJson", "CircleMarker", "Marker", "PolyLine"]),
+        ("branca + jinja2", "custom map controls", ["MacroElement", "Element", "Template"]),
+        ("plotly", "timeline and window charts", ["go.Figure", "go.Scatter", "go.Bar"]),
+        ("matplotlib", "key maps, notebook figures", ["Figure", "savefig", "subplots"]),
+        ("contourpy", "contour lines (with scipy)", ["contour_generator", "gaussian_filter"]),
+        ("shapely + pyproj + rasterio", "section lines, flood shapes", ["LineString", "Geod", "features.shapes"]),
+    ]),
 ]
 
 CSS = """
@@ -179,6 +214,19 @@ CSS = """
   .pd.w.on { background: #f8dccf; color: #9c4426; }
   .pd.now { background: #E4572E; color: #fff; }
   .pd.sea { background: #dcEFF1; color: #0b6b79; }
+  #kit { display: none; flex: 1; min-height: 0; overflow-y: auto; padding: 4px 2px 0; }
+  #kit .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  #kit .ch { font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #6b6a66;
+             padding-bottom: 8px; margin-bottom: 2px; border-bottom: 1.5px solid var(--c); }
+  #kit .pk { padding: 9px 0; border-bottom: 1px solid #f0efea; opacity: 0; transform: translateY(6px); }
+  #kit.play .pk { animation: kin .45s ease forwards; animation-delay: calc(var(--i) * 60ms); }
+  @keyframes kin { to { opacity: 1; transform: none; } }
+  #kit .pk b { font-size: 13.5px; font-weight: 600; color: #1d1d1b; }
+  #kit .pk span { font-size: 11.5px; color: #8b8a85; margin-left: 6px; }
+  #kit .fn { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px; }
+  #kit code { font: 500 11px/1 ui-monospace, Menlo, Consolas, monospace; background: #f4f3ef !important; color: #4a4a46 !important;
+              padding: 4px 6px; border-radius: 5px; }
+  #kit .foot { margin-top: 14px; font-size: 11.5px; color: #8b8a85; line-height: 2; }
   .nav { display: flex; align-items: center; gap: 12px; }
   .nav button { border: 1px solid #dcdad3; border-radius: 999px; background: #fff; color: #1d1d1b; padding: 9px 18px; cursor: pointer;
                 font: 500 13px Inter, sans-serif; transition: all .2s; }
@@ -212,6 +260,7 @@ function winAvg(w0) { var s = 0; for (var y = w0; y <= w0 + 4; y++) s += D.count
 var CAP = {all: 'All 45 years, 1981-2025', normal: 'Normal period only, 1981-2005', windows: 'Normal period vs each 5-year window',
            last: 'Normal period vs 2021-25, plus the 45-year trend', acad: 'Bar Harbor tide gauge, 1981-2025'};
 function timeline(mode, p) {
+  if (mode === 'kit') return;
   var pd = document.querySelectorAll('.pd'), winOn = mode === 'windows' ? Math.min(3, Math.floor(seg(p, .1, .9) * 4)) : -1;
   document.getElementById('cap').innerHTML = '<b>Years used</b>' + CAP[mode];
   pd.forEach(function (el, i) {
@@ -335,6 +384,8 @@ var DRAW = [
       tx(700, 30, 'minor-flood land: ' + Math.round(a + (b - a) * f) + ' days a year under water', {'text-anchor': 'end', fill: WATER, 'font-weight': 700, 'font-size': 20});
       tx(700, 52, '1981-2005 → 2021-25', {'text-anchor': 'end'}); }
   },
+  // 10 The toolkit: drawn as HTML columns, not in the SVG
+  function (p) {},
 ];
 
 function frame(now) {
@@ -343,7 +394,10 @@ function frame(now) {
   DRAW[cur](p); timeline(STEPS[cur][8], p);
   if (p < 1) raf = requestAnimationFrame(frame); else raf = null;          // plays once, then rests on the last frame
 }
-function play() { if (raf) cancelAnimationFrame(raf); t0 = performance.now(); raf = requestAnimationFrame(frame); }
+function play() {
+  if (raf) cancelAnimationFrame(raf); t0 = performance.now(); raf = requestAnimationFrame(frame);
+  var kit = document.getElementById('kit'); kit.classList.remove('play'); void kit.offsetWidth; kit.classList.add('play');   // restart the fade-in
+}
 function show(i) {
   cur = Math.max(0, Math.min(STEPS.length - 1, i));
   var s = STEPS[cur];
@@ -352,6 +406,11 @@ function show(i) {
   document.getElementById('q').innerHTML = s[5];
   document.getElementById('did').innerHTML = s[6];
   document.getElementById('res').innerHTML = s[7];
+  var isKit = s[8] === 'kit';
+  svg.style.display = isKit ? 'none' : '';
+  document.getElementById('kit').style.display = isKit ? 'block' : 'none';
+  document.querySelector('.tl').style.display = isKit ? 'none' : '';
+  document.querySelector('.replay').style.display = isKit ? 'none' : '';
   document.querySelectorAll('.node').forEach(function (n, k) { n.classList.toggle('on', k === cur); n.classList.toggle('done', k < cur); });
   document.getElementById('prev').style.visibility = cur ? 'visible' : 'hidden';
   document.getElementById('next').textContent = cur < STEPS.length - 1 ? 'Next: ' + STEPS[cur + 1][2] + ' →' : 'Back to the parks →';
@@ -374,6 +433,17 @@ def steps():
         last = i == len(STEPS) - 1 or STEPS[i + 1][0] != s[0]
         nodes += (f'<div class="node{" last" if last else ""}" onclick="show({i})"><div class="dot">{s[1]}</div>'
                   f'<div><div class="t">{s[2]}</div><div class="sum">{s[4]}</div></div></div>')
+    i, cols = 0, ""
+    for head, color, pkgs in TOOLKIT:
+        rows = ""
+        for name, what, fns in pkgs:
+            rows += (f'<div class="pk" style="--i:{i}"><b>{name}</b><span>{what}</span>'
+                     f'<div class="fn">{"".join(f"<code>{f}</code>" for f in fns)}</div></div>')
+            i += 1
+        cols += f'<div style="--c:{color}"><div class="ch">{head}</div>{rows}</div>'
+    kit = (f'<div id="kit"><div class="cols">{cols}</div>'
+           '<div class="foot">Also installed: <code>jupyterlab</code> and <code>ipython</code> to run the notebooks · '
+           'Install everything: <code>pip install -r requirements.txt</code> · Website: Quarto, hosted on GitHub Pages</div></div>')
     page = f"""
 <div id="hw">
   <div class="card flow"><a class="home" href="../index.html" target="_top">← Parks Under Climate Pressure</a>
@@ -385,6 +455,7 @@ def steps():
         <div class="k">Result</div><div class="v res" id="res"></div></div></div>
     <div class="card viz"><button class="replay" onclick="play()">↺ Replay</button>
       <svg id="svg" viewBox="0 0 960 350" preserveAspectRatio="xMidYMid meet"></svg>
+      {kit}
       <div class="tl"><div class="cap" id="cap"></div><div class="bar">
         <div class="pd n" style="flex:25">Normal period · 1981-2005</div><div class="pd w" style="flex:5">2006-10</div>
         <div class="pd w" style="flex:5">2011-15</div><div class="pd w" style="flex:5">2016-20</div><div class="pd w" style="flex:5">2021-25</div></div></div></div>
