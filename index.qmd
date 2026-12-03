@@ -110,6 +110,7 @@ panel_css = """
   #panel h1 { font-size: 36px; font-weight: 700; letter-spacing: -.03em; line-height: 1; margin: 12px 0 18px; }
   #panel .rq { font-size: 15px; font-weight: 500; line-height: 1.5; letter-spacing: -.005em; color: #111; margin: 0 0 22px; }
   #panel .buttons { display: flex; gap: 6px; margin: 0 0 30px; }
+  #panel .buttons:has(+ .buttons) { margin-bottom: 6px; }   /* first row sits close to the second */
   #panel .btn { flex: 1 1 auto; text-align: center; background: #111; color: #fff; text-decoration: none;
                 font-size: 12px; font-weight: 500; padding: 8px 10px; border-radius: 6px;
                 white-space: nowrap; transition: background .15s; }
@@ -150,6 +151,10 @@ panel_html = f"""
     <a class="btn" href="site/explore.html" target="_top">Explore</a>
     <a class="btn" href="site/data.html" target="_top">Data</a>
     <a class="btn" href="site/methods.html" target="_top">Methods</a>
+  </div>
+  <div class="buttons">
+    <a class="btn" href="https://github.com/gautamik01/parks-under-pressure" target="_blank" rel="noopener">GitHub repo</a>
+    <a class="btn" href="report/Parks_Under_Climate_Pressure.pdf" download>Report</a>
   </div>
   <ul id="list">{rows}</ul>
   <div class="foot">
